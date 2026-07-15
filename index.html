@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CSS Position — Robo bilan o'rganamiz!</title>
+<title>CSS & HTML Darslari — Robo bilan o'rganamiz!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -29,22 +29,43 @@
   .hero h1{ font-size:clamp(22px,3.6vw,34px); color:var(--yellow); text-shadow:2px 2px 0 rgba(0,0,0,.25); }
   .hero p{ margin:4px 0 0; color:var(--muted); font-weight:700; font-size:clamp(12.5px,1.5vw,15px); max-width:680px; }
 
-  /* GOLDEN RULE BANNER */
-  .rule-banner{
-    max-width:1240px; margin:14px auto 0; padding:0 22px;
+  /* TOPIC TABS */
+  .topic-tabs{
+    max-width:1240px; margin:18px auto 0; padding:0 22px;
+    display:flex; gap:10px; flex-wrap:wrap; position:sticky; top:0; z-index:20;
+    background:linear-gradient(180deg, rgba(23,19,64,.97) 78%, transparent);
+    padding-top:10px; padding-bottom:10px;
   }
+  .tab-btn{
+    background:var(--surface); color:var(--muted); border:2px solid rgba(255,255,255,.1); border-radius:999px;
+    padding:10px 18px; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:14px; cursor:pointer;
+    transition:transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .tab-btn:hover{ transform:translateY(-2px); }
+  .tab-btn:focus-visible{ outline:3px solid var(--yellow); outline-offset:2px; }
+  .tab-btn.active{ background:var(--yellow); color:#171340; border-color:var(--yellow); box-shadow:0 8px 18px rgba(255,217,102,.3); }
+
+  .topic-section{ display:none; }
+  .topic-section.active{ display:block; }
+
+  .topic-intro{ max-width:1240px; margin:6px auto 0; padding:0 22px; }
+  .topic-intro h2{ font-size:22px; color:var(--yellow); display:flex; align-items:center; gap:8px; }
+  .topic-intro p{ margin:6px 0 0; color:var(--muted); font-weight:700; font-size:13.5px; max-width:760px; }
+
+  /* GOLDEN RULE BANNER */
+  .rule-banner{ max-width:1240px; margin:14px auto 0; padding:0 22px; }
   .rule-box{
     background:linear-gradient(120deg,#2c2670,#241f5e);
-    border:2px solid var(--yellow);
-    border-radius:16px;
-    padding:14px 18px;
-    display:flex; gap:12px; align-items:flex-start;
-    font-size:13.5px; font-weight:700; color:var(--ink);
+    border:2px solid var(--yellow); border-radius:16px; padding:14px 18px;
+    display:flex; gap:12px; align-items:flex-start; font-size:13.5px; font-weight:700; color:var(--ink);
   }
   .rule-box .em{ font-size:26px; flex:0 0 auto; }
   .rule-box b{ color:var(--yellow); }
 
   .grid{ max-width:1240px; margin:16px auto 0; padding:0 22px; display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+  .lab-2col{ max-width:1240px; margin:16px auto 0; padding:0 22px; display:grid; grid-template-columns:1.15fr .85fr; gap:16px; }
+  @media (max-width:860px){ .lab-2col{ grid-template-columns:1fr; } }
+
   .card{
     background:var(--surface); border-radius:16px; border-top:5px solid var(--accent);
     padding:16px; display:flex; flex-direction:column; gap:10px; box-shadow:0 10px 26px rgba(0,0,0,.22);
@@ -122,22 +143,22 @@
   .play-btn:disabled{ opacity:.35; cursor:not-allowed; transform:none; }
   .play-btn:focus-visible{ outline:3px solid #fff; outline-offset:2px; }
 
-  /* ---- NEW BIGGER DIRECTION PAD ---- */
+  .mini-btn{
+    background:var(--surface); color:var(--ink); border:2px solid rgba(255,255,255,.14); border-radius:999px;
+    font-family:'Baloo 2',sans-serif; font-weight:700; font-size:11.5px; padding:7px 13px; cursor:pointer; transition:.15s;
+  }
+  .mini-btn:hover{ transform:translateY(-1px); }
+  .mini-btn:focus-visible{ outline:2px solid var(--yellow); outline-offset:2px; }
+  .mini-btn.active{ background:var(--accent); color:#171340; border-color:var(--accent); }
+
+  /* DIRECTION PAD */
   .dirpad{
-    display:grid;
-    grid-template-columns: 68px 68px 68px;
-    grid-template-areas:
-      ".    top    ."
-      "left mid    right"
-      ".    bottom .";
-    gap:7px;
-    justify-items:center;
+    display:grid; grid-template-columns:68px 68px 68px;
+    grid-template-areas: ".    top    ." "left mid    right" ".    bottom .";
+    gap:7px; justify-items:center;
   }
   .dcell{ display:flex; flex-direction:column; align-items:center; gap:3px; }
-  .dc-top{ grid-area:top; }
-  .dc-left{ grid-area:left; }
-  .dc-right{ grid-area:right; }
-  .dc-bottom{ grid-area:bottom; }
+  .dc-top{ grid-area:top; } .dc-left{ grid-area:left; } .dc-right{ grid-area:right; } .dc-bottom{ grid-area:bottom; }
   .dc-mid{ grid-area:mid; display:flex; align-items:center; justify-content:center; font-size:22px; }
   .dlabel{ font-size:10px; color:var(--muted); font-weight:800; white-space:nowrap; letter-spacing:.2px; }
   .dcell input{
@@ -147,28 +168,117 @@
   }
   .dcell input:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
   .dcell input:disabled{ opacity:.32; }
-  .dcell input.ignored{
-    border-color: var(--coral); background:rgba(255,107,107,.16); color:#ffb3b3; text-decoration: line-through;
-  }
-  .dpad-flag{
-    font-size:10.5px; font-weight:800; color:var(--coral); min-height:14px; text-align:center; opacity:0; transition:opacity .2s;
-  }
+  .dcell input.ignored{ border-color:var(--coral); background:rgba(255,107,107,.16); color:#ffb3b3; text-decoration:line-through; }
+  .dpad-flag{ font-size:10.5px; font-weight:800; color:var(--coral); min-height:14px; text-align:center; opacity:0; transition:opacity .2s; }
   .dpad-flag.show{ opacity:1; }
-
   .sticky-inputs{ display:flex; gap:14px; }
+
+  /* Z-INDEX */
+  .zindex-stage{ position:relative; height:170px; }
+  .z-box{
+    position:absolute; width:84px; height:84px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:22px; color:#fff; box-shadow:0 10px 20px rgba(0,0,0,.35); transition: box-shadow .2s ease;
+  }
+  .zb1{ background:rgba(255,107,107,.9); top:12px; left:10px; }
+  .zb2{ background:rgba(79,221,166,.9); top:42px; left:52px; }
+  .zb3{ background:rgba(78,168,255,.9); top:72px; left:94px; }
+  .z-inputs{ display:flex; gap:10px; flex-wrap:wrap; }
+  .z-inputs .dcell input{ width:64px; height:34px; font-size:13px; text-align:center; border-radius:8px; border:2px solid rgba(255,255,255,.18); background:#171340; color:var(--ink); font-family:'JetBrains Mono',monospace; font-weight:700; }
 
   .code{
     background:#0e0b28; border-radius:10px; padding:8px 10px; font-family:'JetBrains Mono',monospace;
     font-size:11px; color:#cfc9ff; border:1px solid rgba(255,255,255,.06); white-space:pre; min-height:20px;
   }
-  .code .k{ color:var(--sky); }
-  .code .v{ color:var(--mint); }
+  .code .k{ color:var(--sky); } .code .v{ color:var(--mint); }
 
   .summary{ max-width:1240px; margin:24px auto 0; padding:0 22px; }
   .summary h2{ color:var(--yellow); font-size:19px; margin-bottom:10px; display:flex; gap:7px; align-items:center; }
   .pills{ display:flex; flex-wrap:wrap; gap:10px; }
   .pill{ flex:1; min-width:150px; background:var(--surface); border-radius:12px; padding:9px 11px; font-size:12px; font-weight:700; color:var(--ink); border-left:4px solid var(--pc); }
   .pill b{ display:block; color:var(--pc); font-family:'Baloo 2',sans-serif; font-size:13.5px; margin-bottom:2px; }
+
+  /* BOX MODEL */
+  .bm-stage{ background:#100d2e; border-radius:12px; padding:18px; display:flex; align-items:center; justify-content:center; min-height:260px; border:2px dashed rgba(255,255,255,.12); }
+  .bm-margin{ position:relative; background:repeating-linear-gradient(45deg, rgba(255,166,0,.16), rgba(255,166,0,.16) 8px, rgba(255,166,0,.05) 8px, rgba(255,166,0,.05) 16px); border-radius:6px; transition:padding .25s ease; }
+  .bm-border{ position:relative; box-sizing:border-box; border-style:solid; border-color:#FFD966; border-radius:4px; transition:border-width .2s ease; }
+  .bm-padding{ position:relative; background:rgba(79,221,166,.28); transition:padding .25s ease; }
+  .bm-content{ position:relative; background:linear-gradient(135deg,var(--sky),#2b7fe0); color:#06172e; font-weight:800; font-size:11.5px; display:flex; align-items:center; justify-content:center; width:92px; height:58px; border-radius:4px; text-align:center; }
+  .bm-tag{ position:absolute; top:2px; left:5px; font-size:8px; font-weight:800; color:rgba(245,243,255,.55); text-transform:uppercase; letter-spacing:.5px; }
+  .bm-group{ display:flex; flex-direction:column; gap:4px; }
+  .bm-group label{ font-size:12.5px; font-weight:700; color:var(--muted); display:flex; justify-content:space-between; }
+  .bm-group label span{ color:var(--yellow); font-family:'JetBrains Mono',monospace; }
+  .bm-group input[type=range]{ width:100%; accent-color:var(--mint); }
+
+  /* FLEXBOX */
+  .flex-stage{
+    display:flex; background:#100d2e; border-radius:12px; min-height:220px; padding:12px; gap:10px;
+    border:2px dashed rgba(255,255,255,.12); transition:.25s ease;
+  }
+  .flex-item{
+    background:linear-gradient(135deg,var(--purple),#8b5ef0); border-radius:9px; display:flex; align-items:center; justify-content:center;
+    font-weight:800; color:#20103f; font-size:14px; flex-shrink:0;
+  }
+  .fi1{ width:56px; height:56px; } .fi2{ width:56px; height:96px; } .fi3{ width:56px; height:40px; } .fi4{ width:56px; height:76px; }
+  .ctrl-group{ display:flex; flex-direction:column; gap:6px; }
+  .ctrl-group label{ font-size:12px; font-weight:800; color:var(--muted); font-family:'JetBrains Mono',monospace; }
+
+  /* DISPLAY */
+  .disp-stage{ background:#100d2e; border-radius:12px; padding:16px; border:2px dashed rgba(255,255,255,.12); min-height:130px; }
+  .disp-text{ margin:0; color:var(--muted); font-weight:600; font-size:13.5px; line-height:1.9; }
+  .disp-target{
+    background:linear-gradient(135deg,var(--coral),#ff9a6b); color:#221d59; font-weight:800;
+    padding:4px 8px; border-radius:6px; width:150px; height:46px; text-align:center; display:inline;
+    transition:.2s ease;
+  }
+  .disp-compare-row{ display:flex; align-items:center; gap:7px; background:#100d2e; border-radius:10px; padding:9px; border:2px dashed rgba(255,255,255,.1); }
+  .disp-compare-row .chip{ flex:1; height:44px; }
+  .disp-compare-row .chip.disp-hide-target{ background:linear-gradient(135deg,var(--mint),#1fb98a); color:#08301f; font-weight:800; }
+  .disp-compare-label{ font-size:10.5px; font-weight:800; color:var(--muted); width:118px; flex:0 0 auto; }
+
+  /* GRID */
+  .grid-stage{
+    display:grid; gap:10px; background:#100d2e; border-radius:12px; padding:12px;
+    border:2px dashed rgba(255,255,255,.12); min-height:220px; transition:gap .2s ease;
+  }
+  .grid-item{
+    background:linear-gradient(135deg,var(--sky),#2b7fe0); color:#06172e; border-radius:9px;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; min-height:50px;
+  }
+  .grid-item.span2{ grid-column: span 2; background:linear-gradient(135deg,var(--yellow),#ffb85c); }
+
+  .pro-tip{
+    font-size:11.5px; color:var(--ink); background:rgba(255,217,102,.08); border-left:3px solid var(--yellow);
+    border-radius:8px; padding:8px 10px; font-weight:600;
+  }
+  .pro-tip b{ color:var(--yellow); }
+  .pro-tip code{ font-family:'JetBrains Mono',monospace; font-size:10.5px; background:rgba(0,0,0,.25); padding:1px 5px; border-radius:4px; }
+
+  /* BOX-SIZING mini demo */
+  .bsz-demo{ background:#100d2e; border-radius:12px; padding:16px; border:2px dashed rgba(255,255,255,.12); display:flex; align-items:center; justify-content:center; min-height:130px; }
+  .bsz-box{
+    background:linear-gradient(135deg,var(--coral),#ff9a6b); color:#221d59; font-weight:800; font-size:10.5px;
+    display:flex; align-items:center; justify-content:center; text-align:center; border-radius:6px;
+    border:0px solid #ffe08a; transition:.2s ease;
+  }
+
+  /* COLORS TOPIC */
+  .color-stage{ background:#100d2e; border-radius:12px; padding:16px; border:2px dashed rgba(255,255,255,.12); display:flex; align-items:center; justify-content:center; min-height:200px; }
+  .color-box{
+    width:150px; height:110px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:800; font-family:'Baloo 2',sans-serif; font-size:15px; text-align:center;
+    box-shadow:0 12px 26px rgba(0,0,0,.3); transition:.2s ease;
+  }
+  .swatches{ display:flex; gap:8px; flex-wrap:wrap; }
+  .swatch{
+    width:32px; height:32px; border-radius:9px; border:2px solid rgba(255,255,255,.25); cursor:pointer; padding:0;
+    transition:transform .15s ease;
+  }
+  .swatch:hover{ transform:scale(1.1); }
+  .swatch.active{ border-color:#fff; box-shadow:0 0 0 2px var(--yellow); }
+
+  /* TYPOGRAPHY TOPIC */
+  .type-stage{ background:#100d2e; border-radius:12px; padding:22px; border:2px dashed rgba(255,255,255,.12); min-height:150px; display:flex; align-items:center; }
+  .type-sample{ color:var(--ink); margin:0; width:100%; transition:.2s ease; }
 
   footer{ max-width:1240px; margin:24px auto 0; padding:0 22px; color:var(--muted); font-size:12px; text-align:center; }
 </style>
@@ -190,175 +300,610 @@
     <rect x="30" y="94" width="60" height="18" rx="9" fill="#2E2870"/>
   </svg>
   <div>
-    <h1>CSS Position — 5 ta sirni bilib oling!</h1>
-    <p>Salom, men Robo! Har bir bo'limda qutini <b>4 tomondan</b> — yuqori, o'ng, past, chap — pikselma-piksel surib ko'ring. Raqamni kiriting va natijani shu yerning o'zida ko'ring. 🚀</p>
+    <h1>CSS & HTML Darslari</h1>
+    <p>Salom, men Robo! Tepadan mavzuni tanlang — men sizga tegishli laboratoriyani ochib beraman. Raqamlarni, tugmalarni o'zgartirib, natijani shu yerning o'zida ko'rasiz. 🚀</p>
   </div>
 </div>
 
-<div class="rule-banner">
-  <div class="rule-box">
-    <span class="em">⚖️</span>
-    <span>
-      <b>OLTIN QOIDA:</b> agar bir vaqtda <b>top</b> va <b>bottom</b>ni ham to'ldirsangiz — faqat <b>top</b> ishlaydi, bottom e'tiborga olinmaydi. Xuddi shunday, <b>left</b> va <b>right</b>ni birga to'ldirsangiz — faqat <b>left</b> ishlaydi. Bu — CSS'ning rasmiy qoidasi, veb-saytning xatosi emas! Pastdagi bo'limlarda o'zingiz sinab, "ishlamay qolgan" maydonni <span style="color:var(--coral); text-decoration:line-through;">qizil chiziqli</span> holatda ko'rasiz.
-    </span>
-  </div>
-</div>
+<nav class="topic-tabs" id="topicTabs">
+  <button class="tab-btn active" data-topic="position">📍 Position</button>
+  <button class="tab-btn" data-topic="boxmodel">📦 Box Model</button>
+  <button class="tab-btn" data-topic="flexbox">🧩 Flexbox</button>
+  <button class="tab-btn" data-topic="display">👁️ Display</button>
+  <button class="tab-btn" data-topic="grid">🗂️ Grid</button>
+  <button class="tab-btn" data-topic="colors">🎨 Ranglar</button>
+  <button class="tab-btn" data-topic="typography">🔤 Matn</button>
+</nav>
 
-<div class="grid">
-
-  <!-- STATIC -->
-  <div class="card" style="--accent:var(--coral)">
-    <h2>🧱 static</h2>
-    <p class="desc">Oddiy holat. Element navbatda o'z o'rnida turadi — hech qayerga surilmaydi.</p>
-    <div class="demo demo-static">
-      <div class="chip">1</div>
-      <div class="chip hero-chip" id="staticBox">MEN</div>
-      <div class="chip">3</div>
-      <div class="bubble" id="staticBubble">O'zgarmadi! 😄</div>
-    </div>
-    <div class="actions">
-      <button class="play-btn" id="staticBtn" style="--accent:var(--coral)">▶ Bosib ko'ring</button>
-    </div>
-    <div class="note"><b>Eslatma:</b> top, right, bottom, left yozsangiz ham hech narsa o'zgarmaydi — static ularga umuman quloq solmaydi.</div>
-    <div class="code"><span class="k">position</span>: <span class="v">static</span>;</div>
+<!-- ============ TOPIC: POSITION ============ -->
+<section class="topic-section active" id="topic-position">
+  <div class="topic-intro">
+    <h2>📍 CSS Position — 5 ta sirni bilib oling!</h2>
+    <p>Element sahifada qanday joylashishini boshqarish uchun <b>position</b> xususiyati ishlatiladi. Har bir bo'limda qutini <b>4 tomondan</b> — yuqori, o'ng, past, chap — pikselma-piksel surib ko'ring.</p>
   </div>
 
-  <!-- RELATIVE -->
-  <div class="card" style="--accent:var(--yellow)">
-    <h2>🎈 relative</h2>
-    <p class="desc">O'z joyidan 4 tomonga suriladi, lekin asl joyi bo'sh bo'lib qolaveradi.</p>
-    <div class="demo demo-rel">
-      <div class="chip">1</div>
-      <div class="rel-box" id="relBox">MEN</div>
-      <div class="chip">3</div>
-      <div class="ghost-note" id="relNote">👆 O'rtadagi bo'shliq — MEN ning asl joyi!</div>
+  <div class="rule-banner">
+    <div class="rule-box">
+      <span class="em">⚖️</span>
+      <span>
+        <b>OLTIN QOIDA:</b> agar bir vaqtda <b>top</b> va <b>bottom</b>ni ham to'ldirsangiz — faqat <b>top</b> ishlaydi, bottom e'tiborga olinmaydi. Xuddi shunday, <b>left</b> va <b>right</b>ni birga to'ldirsangiz — faqat <b>left</b> ishlaydi. Bu — CSS'ning rasmiy qoidasi, veb-saytning xatosi emas! Pastdagi bo'limlarda "ishlamay qolgan" maydonni <span style="color:var(--coral); text-decoration:line-through;">qizil chiziqli</span> holatda ko'rasiz.
+      </span>
     </div>
-    <div class="dirpad">
-      <div class="dcell dc-top"><span class="dlabel">⬆ top</span><input type="number" step="5" value="0" data-dir="relTop"></div>
-      <div class="dcell dc-left"><span class="dlabel">⬅ left</span><input type="number" step="5" value="0" data-dir="relLeft"></div>
-      <div class="dcell dc-mid">📦</div>
-      <div class="dcell dc-right"><span class="dlabel">right ➡</span><input type="number" step="5" value="0" data-dir="relRight"></div>
-      <div class="dcell dc-bottom"><span class="dlabel">⬇ bottom</span><input type="number" step="5" value="0" data-dir="relBottom"></div>
-    </div>
-    <div class="dpad-flag" id="relFlag"></div>
-    <div class="actions">
-      <button class="play-btn" id="relReset" style="--accent:var(--yellow)">🔄 Nolga qaytarish</button>
-    </div>
-    <div class="note warn"><b>Qoida:</b> top+bottom yoki left+right’ni birga to'ldirsangiz, faqat top va faqat left ishlaydi (yuqorida yozilgan Oltin Qoida).</div>
-    <div class="code" id="relCode"><span class="k">position</span>: <span class="v">relative</span>;</div>
   </div>
 
-  <!-- ABSOLUTE -->
-  <div class="card" style="--accent:var(--mint)">
-    <h2>🚀 absolute</h2>
-    <p class="desc">Navbatdan butunlay chiqib, ota-elementga nisbatan 4 tomondan joylashadi.</p>
-    <div class="demo demo-abs">
-      <div class="chip">1</div>
-      <div class="abs-box" id="absBox">MEN</div>
-      <div class="chip">3</div>
+  <div class="grid">
+    <!-- STATIC -->
+    <div class="card" style="--accent:var(--coral)">
+      <h2>🧱 static</h2>
+      <p class="desc">Oddiy holat. Element navbatda o'z o'rnida turadi — hech qayerga surilmaydi.</p>
+      <div class="demo demo-static">
+        <div class="chip">1</div>
+        <div class="chip hero-chip" id="staticBox">MEN</div>
+        <div class="chip">3</div>
+        <div class="bubble" id="staticBubble">O'zgarmadi! 😄</div>
+      </div>
+      <div class="actions">
+        <button class="play-btn" id="staticBtn" style="--accent:var(--coral)">▶ Bosib ko'ring</button>
+      </div>
+      <div class="note"><b>Eslatma:</b> top, right, bottom, left yozsangiz ham hech narsa o'zgarmaydi — static ularga umuman quloq solmaydi.</div>
+      <div class="code"><span class="k">position</span>: <span class="v">static</span>;</div>
     </div>
-    <div class="actions">
-      <button class="play-btn" id="absBtn" style="--accent:var(--mint)">▶ Uchirish</button>
+
+    <!-- RELATIVE -->
+    <div class="card" style="--accent:var(--yellow)">
+      <h2>🎈 relative</h2>
+      <p class="desc">O'z joyidan 4 tomonga suriladi, lekin asl joyi bo'sh bo'lib qolaveradi.</p>
+      <div class="demo demo-rel">
+        <div class="chip">1</div>
+        <div class="rel-box" id="relBox">MEN</div>
+        <div class="chip">3</div>
+        <div class="ghost-note" id="relNote">👆 O'rtadagi bo'shliq — MEN ning asl joyi!</div>
+      </div>
+      <div class="dirpad">
+        <div class="dcell dc-top"><span class="dlabel">⬆ top</span><input type="number" step="5" value="0" data-dir="relTop"></div>
+        <div class="dcell dc-left"><span class="dlabel">⬅ left</span><input type="number" step="5" value="0" data-dir="relLeft"></div>
+        <div class="dcell dc-mid">📦</div>
+        <div class="dcell dc-right"><span class="dlabel">right ➡</span><input type="number" step="5" value="0" data-dir="relRight"></div>
+        <div class="dcell dc-bottom"><span class="dlabel">⬇ bottom</span><input type="number" step="5" value="0" data-dir="relBottom"></div>
+      </div>
+      <div class="dpad-flag" id="relFlag"></div>
+      <div class="actions">
+        <button class="play-btn" id="relReset" style="--accent:var(--yellow)">🔄 Nolga qaytarish</button>
+      </div>
+      <div class="note warn"><b>Qoida:</b> top+bottom yoki left+right’ni birga to'ldirsangiz, faqat top va faqat left ishlaydi (Oltin Qoida).</div>
+      <div class="code" id="relCode"><span class="k">position</span>: <span class="v">relative</span>;</div>
     </div>
-    <div class="dirpad">
-      <div class="dcell dc-top"><span class="dlabel">⬆ top</span><input type="number" step="5" value="10" data-dir="absTop" disabled></div>
-      <div class="dcell dc-left"><span class="dlabel">⬅ left</span><input type="number" step="5" value="" placeholder="—" data-dir="absLeft" disabled></div>
-      <div class="dcell dc-mid">📦</div>
-      <div class="dcell dc-right"><span class="dlabel">right ➡</span><input type="number" step="5" value="10" data-dir="absRight" disabled></div>
-      <div class="dcell dc-bottom"><span class="dlabel">⬇ bottom</span><input type="number" step="5" value="" placeholder="—" data-dir="absBottom" disabled></div>
+
+    <!-- ABSOLUTE -->
+    <div class="card" style="--accent:var(--mint)">
+      <h2>🚀 absolute</h2>
+      <p class="desc">Navbatdan butunlay chiqib, ota-elementga nisbatan 4 tomondan joylashadi.</p>
+      <div class="demo demo-abs">
+        <div class="chip">1</div>
+        <div class="abs-box" id="absBox">MEN</div>
+        <div class="chip">3</div>
+      </div>
+      <div class="actions">
+        <button class="play-btn" id="absBtn" style="--accent:var(--mint)">▶ Uchirish</button>
+      </div>
+      <div class="dirpad">
+        <div class="dcell dc-top"><span class="dlabel">⬆ top</span><input type="number" step="5" value="10" data-dir="absTop" disabled></div>
+        <div class="dcell dc-left"><span class="dlabel">⬅ left</span><input type="number" step="5" value="" placeholder="—" data-dir="absLeft" disabled></div>
+        <div class="dcell dc-mid">📦</div>
+        <div class="dcell dc-right"><span class="dlabel">right ➡</span><input type="number" step="5" value="10" data-dir="absRight" disabled></div>
+        <div class="dcell dc-bottom"><span class="dlabel">⬇ bottom</span><input type="number" step="5" value="" placeholder="—" data-dir="absBottom" disabled></div>
+      </div>
+      <div class="dpad-flag" id="absFlag"></div>
+      <div class="note"><b>Eslatma:</b> absolute to'g'ri ishlashi uchun konteynerda <b>position: relative</b> bo'lishi shart (bu yerda allaqachon qo'yilgan) — aks holda quti butun sahifaga nisbatan uchib ketadi.</div>
+      <div class="note warn"><b>Qoida:</b> top+bottom yoki left+right birga to'ldirilsa, faqat top va faqat left ishlaydi.</div>
+      <div class="code" id="absCode"><span class="k">position</span>: <span class="v">static</span>;</div>
     </div>
-    <div class="dpad-flag" id="absFlag"></div>
-    <div class="note"><b>Eslatma:</b> absolute to'g'ri ishlashi uchun konteynerda <b>position: relative</b> bo'lishi shart (bu yerda allaqachon qo'yilgan) — aks holda quti butun sahifaga nisbatan uchib ketadi.</div>
-    <div class="note warn"><b>Qoida:</b> top+bottom yoki left+right birga to'ldirilsa, faqat top va faqat left ishlaydi.</div>
-    <div class="code" id="absCode"><span class="k">position</span>: <span class="v">static</span>;</div>
+
+    <!-- FIXED -->
+    <div class="card" style="--accent:var(--sky)">
+      <h2>📌 fixed</h2>
+      <p class="desc">Ekranga mixlanganday bo'ladi. Ichkarida aylantirsangiz ham joyidan qimirlamaydi.</p>
+      <div class="demo demo-scroll" id="fixedFrame">
+        <div class="scroll-inner">
+          <div class="float-box fixed-box" id="fixedBox">📌 MEN</div>
+          <div class="chip">Qator 1</div>
+          <div class="chip">Qator 2</div>
+          <div class="chip">Qator 3</div>
+          <div class="chip">Qator 4</div>
+          <div class="chip">Qator 5</div>
+          <div class="chip">Qator 6</div>
+          <div class="chip">Qator 7</div>
+        </div>
+      </div>
+      <div class="dirpad">
+        <div class="dcell dc-top"><span class="dlabel">⬆ top</span><input type="number" step="4" value="8" data-dir="fixedTop"></div>
+        <div class="dcell dc-left"><span class="dlabel">⬅ left</span><input type="number" step="4" value="" placeholder="—" data-dir="fixedLeft"></div>
+        <div class="dcell dc-mid">📦</div>
+        <div class="dcell dc-right"><span class="dlabel">right ➡</span><input type="number" step="4" value="8" data-dir="fixedRight"></div>
+        <div class="dcell dc-bottom"><span class="dlabel">⬇ bottom</span><input type="number" step="4" value="" placeholder="—" data-dir="fixedBottom"></div>
+      </div>
+      <div class="dpad-flag" id="fixedFlag"></div>
+      <div class="actions">
+        <button class="play-btn" id="fixedBtn" style="--accent:var(--sky)">▶ Aylantirib ko'rsat</button>
+      </div>
+      <div class="note warn"><b>Qoida:</b> top+bottom yoki left+right birga to'ldirilsa, faqat top va faqat left ishlaydi.</div>
+      <div class="code" id="fixedCode"><span class="k">position</span>: <span class="v">fixed</span>;</div>
+    </div>
+
+    <!-- STICKY -->
+    <div class="card" style="--accent:var(--purple)">
+      <h2>🍯 sticky</h2>
+      <p class="desc">Belgilangan joyga yetguncha oddiy yuradi, keyin yopishib qoladi.</p>
+      <div class="demo demo-scroll" id="stickyFrame">
+        <div class="scroll-inner">
+          <div class="chip">Qator 1</div>
+          <div class="chip">Qator 2</div>
+          <div class="float-box sticky-box" id="stickyBox">🍯 MEN</div>
+          <div class="chip">Qator 3</div>
+          <div class="chip">Qator 4</div>
+          <div class="chip">Qator 5</div>
+          <div class="chip">Qator 6</div>
+          <div class="chip">Qator 7</div>
+        </div>
+      </div>
+      <div class="sticky-inputs">
+        <div class="dcell"><span class="dlabel">⬆ top</span><input type="number" step="4" value="0" id="stickyTopInput"></div>
+        <div class="dcell"><span class="dlabel">⬇ bottom</span><input type="number" step="4" value="" placeholder="—" id="stickyBottomInput"></div>
+      </div>
+      <div class="actions">
+        <button class="play-btn" id="stickyBtn" style="--accent:var(--purple)">▶ Aylantirib ko'rsat</button>
+      </div>
+      <div class="note"><b>Farqi:</b> sticky'da top va bottom ikkalasi ham birga ishlashi mumkin (Oltin Qoida bu yerga tegishli emas) — lekin tushunish oson bo'lishi uchun odatda faqat bittasi ishlatiladi.</div>
+      <div class="code" id="stickyCode"><span class="k">position</span>: <span class="v">sticky</span>; <span class="k">top</span>: <span class="v">0px</span>;</div>
+    </div>
+
+    <!-- Z-INDEX CARD -->
+    <div class="card" style="--accent:var(--purple)">
+      <h2>🥞 z-index</h2>
+      <p class="desc">Elementlar bir-birining ustiga tushib qolganda — kim tepada ko'rinishini <b>z-index</b> hal qiladi.</p>
+      <div class="demo zindex-stage" id="zStage">
+        <div class="z-box zb1" id="zBox1">1</div>
+        <div class="z-box zb2" id="zBox2">2</div>
+        <div class="z-box zb3" id="zBox3">3</div>
+      </div>
+      <div class="ctrl-group">
+        <label>Har bir quti uchun z-index qiymati</label>
+        <div class="z-inputs">
+          <div class="dcell"><span class="dlabel" style="color:var(--coral)">🟥 1-quti</span><input type="number" id="zInput1" value="1" min="-3" max="9"></div>
+          <div class="dcell"><span class="dlabel" style="color:var(--mint)">🟩 2-quti</span><input type="number" id="zInput2" value="2" min="-3" max="9"></div>
+          <div class="dcell"><span class="dlabel" style="color:var(--sky)">🟦 3-quti</span><input type="number" id="zInput3" value="3" min="-3" max="9"></div>
+        </div>
+      </div>
+      <div class="note warn"><b>Muhim:</b> z-index FAQAT <code style="font-family:'JetBrains Mono',monospace;">position</code>i static bo'lmagan elementlarda ishlaydi (relative, absolute, fixed, sticky)! static elementda z-index yozsangiz ham hech narsa o'zgarmaydi.</div>
+      <div class="code" id="zCode"></div>
+    </div>
+
+    <!-- TIP CARD -->
+    <div class="card" style="--accent:var(--muted); background:linear-gradient(160deg,#241f5e,#2c2670);">
+      <h2 style="color:var(--yellow)">🤖 Robo maslahati</h2>
+      <p class="desc" style="color:var(--ink); font-size:13px;">
+        <b style="color:var(--yellow)">top</b> → yuqoridan pastga suradi<br>
+        <b style="color:var(--yellow)">right</b> → o'ngdan chapga suradi<br>
+        <b style="color:var(--yellow)">bottom</b> → pastdan yuqoriga suradi<br>
+        <b style="color:var(--yellow)">left</b> → chapdan o'ngga suradi<br><br>
+        Eslab qoling: <b>static</b> — oddiy, <b>relative</b> — o'z joyidan sal suradi, <b>absolute</b> — butunlay uchib ketadi, <b>fixed</b> — ekranga yopishadi, <b>sticky</b> — scrollda yopishadi. 🎯
+      </p>
+    </div>
   </div>
 
-  <!-- FIXED -->
-  <div class="card" style="--accent:var(--sky)">
-    <h2>📌 fixed</h2>
-    <p class="desc">Ekranga mixlanganday bo'ladi. Ichkarida aylantirsangiz ham joyidan qimirlamaydi.</p>
-    <div class="demo demo-scroll" id="fixedFrame">
-      <div class="scroll-inner">
-        <div class="float-box fixed-box" id="fixedBox">📌 MEN</div>
-        <div class="chip">Qator 1</div>
-        <div class="chip">Qator 2</div>
-        <div class="chip">Qator 3</div>
-        <div class="chip">Qator 4</div>
-        <div class="chip">Qator 5</div>
-        <div class="chip">Qator 6</div>
-        <div class="chip">Qator 7</div>
+  <div class="summary">
+    <h2>⚡ Tezkor xulosa</h2>
+    <div class="pills">
+      <div class="pill" style="--pc:var(--coral)"><b>static</b>Oddiy holat, offsetlarga quloq solmaydi</div>
+      <div class="pill" style="--pc:var(--yellow)"><b>relative</b>Suriladi, joyi bo'sh qoladi</div>
+      <div class="pill" style="--pc:var(--mint)"><b>absolute</b>Navbatdan chiqib, ota-elementga nisbatan joylashadi</div>
+      <div class="pill" style="--pc:var(--sky)"><b>fixed</b>Ekranga (oynaga) mixlanadi</div>
+      <div class="pill" style="--pc:var(--purple)"><b>sticky</b>Scrollda belgilangan joyga yopishadi</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC: BOX MODEL ============ -->
+<section class="topic-section" id="topic-boxmodel">
+  <div class="topic-intro">
+    <h2>📦 Box Model — har bir element quti!</h2>
+    <p>Sahifadagi har qanday element 4 qatlamdan iborat: <b>content</b> (mazmun) → <b>padding</b> (ichki bo'shliq) → <b>border</b> (chegara) → <b>margin</b> (tashqi bo'shliq). Quyida ularni o'zingiz sozlab ko'ring.</p>
+  </div>
+
+  <div class="lab-2col">
+    <div class="card" style="--accent:var(--sky)">
+      <h2>🖼️ Diagramma</h2>
+      <div class="bm-stage">
+        <div class="bm-margin" id="bmMargin">
+          <span class="bm-tag">margin</span>
+          <div class="bm-border" id="bmBorder">
+            <span class="bm-tag">border</span>
+            <div class="bm-padding" id="bmPadding">
+              <span class="bm-tag">padding</span>
+              <div class="bm-content" id="bmContent">content<br>90×58</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note">🟧 to'q sariq chiziqlar — <b>margin</b>, 🟨 chegara — <b>border</b>, 🟩 yashil — <b>padding</b>, 🟦 ko'k markaz — <b>content</b>.</div>
+    </div>
+
+    <div class="card" style="--accent:var(--mint)">
+      <h2>🎛️ Sozlash</h2>
+      <div class="bm-group">
+        <label>margin (tashqi bo'shliq) <span id="bmMarginVal">16px</span></label>
+        <input type="range" id="bmMarginSlider" min="0" max="40" value="16">
+      </div>
+      <div class="bm-group">
+        <label>padding (ichki bo'shliq) <span id="bmPaddingVal">14px</span></label>
+        <input type="range" id="bmPaddingSlider" min="0" max="40" value="14">
+      </div>
+      <div class="bm-group">
+        <label>border qalinligi <span id="bmBorderVal">3px</span></label>
+        <input type="range" id="bmBorderSlider" min="0" max="14" value="3">
+      </div>
+      <div class="bm-group">
+        <label>border turi</label>
+        <div class="actions">
+          <button class="mini-btn active" data-bstyle="solid" style="--accent:var(--mint)">chiziqli</button>
+          <button class="mini-btn" data-bstyle="dashed" style="--accent:var(--mint)">— — —</button>
+          <button class="mini-btn" data-bstyle="dotted" style="--accent:var(--mint)">· · ·</button>
+        </div>
+      </div>
+      <div class="code" id="bmCode"></div>
+      <div class="note"><b>Maslahat:</b> Position bo'limida ko'rganingizdek, margin va padding'ni ham 4 tomondan (top/right/bottom/left) alohida-alohida belgilash mumkin — bu yerda soddalik uchun barcha tomon birdek sozlanmoqda.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--accent:var(--coral)">
+      <h2>💼 Professional sir: box-sizing</h2>
+      <p class="desc">Standart holatda <code style="font-family:'JetBrains Mono',monospace;">width</code> faqat <b>content</b>ni o'lchaydi — padding va border qo'shilsa, quti kattalashib ketaveradi. Professional dasturchilar deyarli har doim <code style="font-family:'JetBrains Mono',monospace;">box-sizing: border-box</code> ishlatadi, shunda width — padding va borderni ham ICHIGA oladi, quti hech qachon "kattalashib ketmaydi".</p>
+      <div class="bsz-demo">
+        <div class="bsz-box" id="bszBox">width: 120px<br>height: 70px</div>
+      </div>
+      <div class="ctrl-group">
+        <label>box-sizing</label>
+        <div class="actions">
+          <button class="mini-btn" data-bsz="content-box" style="--accent:var(--coral)">content-box (standart)</button>
+          <button class="mini-btn active" data-bsz="border-box" style="--accent:var(--coral)">border-box (professional)</button>
+        </div>
+      </div>
+      <div class="bm-group">
+        <label>padding <span id="bszPadVal">14px</span></label>
+        <input type="range" id="bszPadSlider" min="0" max="30" value="14">
+      </div>
+      <div class="bm-group">
+        <label>border <span id="bszBorderVal">4px</span></label>
+        <input type="range" id="bszBorderSlider" min="0" max="16" value="4">
+      </div>
+      <div class="code" id="bszCode"></div>
+      <div class="pro-tip" id="bszNote"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC: FLEXBOX ============ -->
+<section class="topic-section" id="topic-flexbox">
+  <div class="topic-intro">
+    <h2>🧩 Flexbox — elementlarni tekis joylashtirish</h2>
+    <p><b>display: flex</b> konteyner ichidagi elementlarni qator yoki ustun qilib, tekis va chiroyli joylashtirishga yordam beradi. Tugmalarni bosib, natijani darhol ko'ring.</p>
+  </div>
+
+  <div class="lab-2col">
+    <div class="card" style="--accent:var(--purple)">
+      <h2>🧩 Flex konteyner</h2>
+      <div class="flex-stage" id="flexStage">
+        <div class="flex-item fi1">1</div>
+        <div class="flex-item fi2">2</div>
+        <div class="flex-item fi3">3</div>
+        <div class="flex-item fi4">4</div>
+      </div>
+      <div class="note">Har bir quti balandligi turlicha — shunday <b>align-items</b> ta'sirini yaqqol ko'rasiz.</div>
+    </div>
+
+    <div class="card" style="--accent:var(--yellow)">
+      <h2>🎛️ Sozlash</h2>
+      <div class="ctrl-group">
+        <label>flex-direction</label>
+        <div class="actions">
+          <button class="mini-btn active" data-prop="direction" data-val="row" style="--accent:var(--yellow)">row</button>
+          <button class="mini-btn" data-prop="direction" data-val="row-reverse" style="--accent:var(--yellow)">row-reverse</button>
+          <button class="mini-btn" data-prop="direction" data-val="column" style="--accent:var(--yellow)">column</button>
+          <button class="mini-btn" data-prop="direction" data-val="column-reverse" style="--accent:var(--yellow)">column-reverse</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <label>justify-content</label>
+        <div class="actions">
+          <button class="mini-btn active" data-prop="justify" data-val="flex-start" style="--accent:var(--yellow)">start</button>
+          <button class="mini-btn" data-prop="justify" data-val="center" style="--accent:var(--yellow)">center</button>
+          <button class="mini-btn" data-prop="justify" data-val="flex-end" style="--accent:var(--yellow)">end</button>
+          <button class="mini-btn" data-prop="justify" data-val="space-between" style="--accent:var(--yellow)">between</button>
+          <button class="mini-btn" data-prop="justify" data-val="space-around" style="--accent:var(--yellow)">around</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <label>align-items</label>
+        <div class="actions">
+          <button class="mini-btn active" data-prop="align" data-val="stretch" style="--accent:var(--yellow)">stretch</button>
+          <button class="mini-btn" data-prop="align" data-val="flex-start" style="--accent:var(--yellow)">start</button>
+          <button class="mini-btn" data-prop="align" data-val="center" style="--accent:var(--yellow)">center</button>
+          <button class="mini-btn" data-prop="align" data-val="flex-end" style="--accent:var(--yellow)">end</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <label>flex-wrap</label>
+        <div class="actions">
+          <button class="mini-btn active" data-prop="wrap" data-val="nowrap" style="--accent:var(--yellow)">nowrap</button>
+          <button class="mini-btn" data-prop="wrap" data-val="wrap" style="--accent:var(--yellow)">wrap</button>
+        </div>
+      </div>
+      <div class="code" id="flexCode"></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--accent:var(--purple)">
+      <h2>💼 Professional maslahatlar</h2>
+      <div class="pro-tip"><b>Navbar (yuqori menyu):</b> deyarli har bir sayt yuqori menyusi shu 3 qatordan iborat:<br>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px;">display:flex; justify-content:space-between; align-items:center;</span><br>
+        Chapda logotip, o'ngda tugmalar — bir zumda tekis joylashadi.</div>
+      <div class="pro-tip"><b>gap</b> xususiyati — elementlar orasiga bo'shliq qo'yish uchun margin bilan "hiyla" qilishning hojati yo'q, shunchaki <span style="font-family:'JetBrains Mono',monospace;">gap: 12px;</span> yozing.</div>
+      <div class="pro-tip"><b>Markazlashtirish:</b> biror narsani sahifa markaziga aynan joylashtirish uchun eng oson usul —<br>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px;">display:flex; justify-content:center; align-items:center;</span></div>
+      <div class="pro-tip"><b>flex-grow / flex-shrink / flex-basis</b> — bu 3 xususiyat elementning "cho'zilish", "torayish" va "boshlang'ich o'lchami"ni belgilaydi. Professional dasturchilar ko'pincha ularni qisqa yozuvda <span style="font-family:'JetBrains Mono',monospace;">flex: 1;</span> deb yozadi — bu "qolgan bo'sh joyni teng bo'lib ol" degani.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC: DISPLAY ============ -->
+<section class="topic-section" id="topic-display">
+  <div class="topic-intro">
+    <h2>👁️ Display — element o'zini qanday tutadi</h2>
+    <p><b>display</b> xususiyati elementning "qator ichidami yoki alohida qatordami" joylashishini belgilaydi. Pastdagi matn ichidagi kulrang qutini turli qiymatlarga o'zgartirib ko'ring.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="--accent:var(--coral); grid-column: span 2;">
+      <h2>👁️ Sinab ko'ring</h2>
+      <div class="disp-stage">
+        <p class="disp-text">
+          Bu — oddiy matn parchasi. Mana bu yerda <span class="disp-target" id="dispTarget">MEN — ELEMENT</span> joylashgan va matn undan keyin ham davom etmoqda, xuddi kitobdagi kabi.
+        </p>
+      </div>
+      <div class="actions">
+        <button class="mini-btn active" data-disp="inline" style="--accent:var(--coral)">inline</button>
+        <button class="mini-btn" data-disp="block" style="--accent:var(--coral)">block</button>
+        <button class="mini-btn" data-disp="inline-block" style="--accent:var(--coral)">inline-block</button>
+        <button class="mini-btn" data-disp="none" style="--accent:var(--coral)">none</button>
+      </div>
+      <div class="note" id="dispNote">inline — element matn ichida oddiy so'zdek oqadi, width/height belgilasangiz ham brauzer ularga e'tibor bermaydi.</div>
+      <div class="code" id="dispCode"><span class="k">display</span>: <span class="v">inline</span>;</div>
+    </div>
+
+    <div class="card" style="--accent:var(--muted); background:linear-gradient(160deg,#241f5e,#2c2670);">
+      <h2 style="color:var(--yellow)">🤖 Robo maslahati</h2>
+      <p class="desc" style="color:var(--ink); font-size:13px;">
+        <b style="color:var(--yellow)">inline</b> → matn ichida oqadi, width/height ishlamaydi<br><br>
+        <b style="color:var(--yellow)">block</b> → o'z qatoriga o'tadi, to'liq nazorat qilinadi<br><br>
+        <b style="color:var(--yellow)">inline-block</b> → matn ichida qoladi, lekin o'lchamlar ishlaydi<br><br>
+        <b style="color:var(--yellow)">none</b> → butunlay yo'qoladi, joyi ham bo'sh qolmaydi
+      </p>
+    </div>
+
+    <div class="card" style="--accent:var(--mint); grid-column: span 2;">
+      <h2>💼 Professional farq: display:none vs visibility:hidden</h2>
+      <p class="desc">Ikkalasi ham elementni "yo'qotadi", lekin professional dasturchilar bu farqni doim eslab qoladi:</p>
+      <div class="disp-compare-row">
+        <span class="disp-compare-label">display: none</span>
+        <div class="chip">Chap</div>
+        <div class="chip disp-hide-target" id="dispNoneTarget">MEN</div>
+        <div class="chip">O'ng</div>
+      </div>
+      <div class="disp-compare-row">
+        <span class="disp-compare-label">visibility: hidden</span>
+        <div class="chip">Chap</div>
+        <div class="chip disp-hide-target" id="dispVisTarget">MEN</div>
+        <div class="chip">O'ng</div>
+      </div>
+      <div class="actions">
+        <button class="play-btn" id="dispCompareBtn" style="--accent:var(--mint)">▶ Yashirish / Ko'rsatish</button>
+      </div>
+      <div class="pro-tip"><b>Farqi:</b> <span style="color:var(--coral)">display:none</span> elementni butunlay olib tashlaydi — uning joyi ham yo'qoladi, chap va o'ng qutilar bir-biriga yaqinlashadi. <span style="color:var(--mint)">visibility:hidden</span> esa elementni faqat ko'rinmas qiladi — joyi bo'sh bo'lib turaveradi, chap va o'ng qutilar joyida qoladi.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC: GRID ============ -->
+<section class="topic-section" id="topic-grid">
+  <div class="topic-intro">
+    <h2>🗂️ CSS Grid — sahifani jadval kabi bo'lish</h2>
+    <p><b>display: grid</b> konteynerni qator va ustunlardan iborat "jadval"ga aylantiradi. Flexbox bitta chiziq (qator YOKI ustun) bilan ishlasa, Grid ikkala tomonni — ham qatorlarni, ham ustunlarni — bir vaqtda boshqaradi. Zamonaviy saytlarning ko'pi Grid + Flexbox'ni birga ishlatadi.</p>
+  </div>
+
+  <div class="lab-2col">
+    <div class="card" style="--accent:var(--sky)">
+      <h2>🗂️ Grid konteyner</h2>
+      <div class="grid-stage" id="gridStage">
+        <div class="grid-item" id="gridItem1">1</div>
+        <div class="grid-item">2</div>
+        <div class="grid-item">3</div>
+        <div class="grid-item">4</div>
+        <div class="grid-item">5</div>
+        <div class="grid-item">6</div>
+      </div>
+      <div class="note">Birinchi katakni 2 ustunga cho'zib ko'ring — bu haqiqiy saytlarda "banner" yoki "sarlavha" joyini yasashda ishlatiladi.</div>
+    </div>
+
+    <div class="card" style="--accent:var(--yellow)">
+      <h2>🎛️ Sozlash</h2>
+      <div class="ctrl-group">
+        <label>grid-template-columns</label>
+        <div class="actions">
+          <button class="mini-btn active" data-cols="repeat(2, 1fr)" style="--accent:var(--yellow)">2 ustun</button>
+          <button class="mini-btn" data-cols="repeat(3, 1fr)" style="--accent:var(--yellow)">3 ustun</button>
+          <button class="mini-btn" data-cols="repeat(4, 1fr)" style="--accent:var(--yellow)">4 ustun</button>
+          <button class="mini-btn" data-cols="1fr 2fr 1fr" style="--accent:var(--yellow)">1fr 2fr 1fr</button>
+        </div>
+      </div>
+      <div class="bm-group">
+        <label>gap (bo'shliq) <span id="gridGapVal">10px</span></label>
+        <input type="range" id="gridGapSlider" min="0" max="30" value="10">
+      </div>
+      <div class="ctrl-group">
+        <label>1-katak</label>
+        <div class="actions">
+          <button class="mini-btn" id="gridSpanBtn" style="--accent:var(--yellow)">grid-column: span 2</button>
+        </div>
+      </div>
+      <div class="code" id="gridCode"></div>
+      <div class="pro-tip"><b>Qatorlar haqida:</b> biz shu yerda faqat ustunlarni (grid-template-columns) sozladik. Xuddi shunday <code style="font-family:'JetBrains Mono',monospace;">grid-template-rows</code> bilan qatorlar balandligini ham belgilash mumkin — sozlamasangiz, brauzer ularni avtomatik ("auto") hisoblab beradi.</div>
+      <div class="pro-tip"><b>Qachon Grid, qachon Flexbox?</b> Bitta yo'nalishda (masalan faqat qator) joylashtirsangiz — Flexbox qulay. Butun sahifa maketini (header, sidebar, kontent, footer) qurayotganda — Grid professional tanlov.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC: COLORS ============ -->
+<section class="topic-section" id="topic-colors">
+  <div class="topic-intro">
+    <h2>🎨 Ranglar va Background</h2>
+    <p>CSS'da rangni bir necha usulda yozish mumkin: <b>hex</b> (<span style="font-family:'JetBrains Mono',monospace;">#FF6B6B</span>), <b>rgb</b>, <b>rgba</b> (shaffoflik bilan) va <b>hsl</b>. Quyida quti rangini, gradientini va shaffofligini o'zgartirib ko'ring.</p>
+  </div>
+
+  <div class="lab-2col">
+    <div class="card" style="--accent:var(--coral)">
+      <h2>🎨 Rang oynasi</h2>
+      <div class="color-stage">
+        <div class="color-box" id="colorBox">RANG</div>
+      </div>
+      <div class="note">Quti fon rangi, shaffofligi va burchak yumaloqligi pastdagi boshqaruvlar bilan o'zgaradi.</div>
+    </div>
+
+    <div class="card" style="--accent:var(--yellow)">
+      <h2>🎛️ Sozlash</h2>
+      <div class="ctrl-group">
+        <label>tayyor ranglar</label>
+        <div class="swatches">
+          <button class="swatch active" data-color="#FF6B6B" style="background:#FF6B6B"></button>
+          <button class="swatch" data-color="#FFD966" style="background:#FFD966"></button>
+          <button class="swatch" data-color="#4FDDA6" style="background:#4FDDA6"></button>
+          <button class="swatch" data-color="#4EA8FF" style="background:#4EA8FF"></button>
+          <button class="swatch" data-color="#C08CFF" style="background:#C08CFF"></button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <label>o'zingiz tanlang</label>
+        <input type="color" id="colorPicker" value="#FF6B6B" style="width:100%; height:38px; border-radius:9px; border:2px solid rgba(255,255,255,.18); background:transparent; cursor:pointer;">
+      </div>
+      <div class="ctrl-group">
+        <label>fon turi</label>
+        <div class="actions">
+          <button class="mini-btn active" data-bgtype="solid" style="--accent:var(--yellow)">solid (oddiy)</button>
+          <button class="mini-btn" data-bgtype="gradient" style="--accent:var(--yellow)">gradient</button>
+        </div>
+      </div>
+      <div class="bm-group">
+        <label>shaffoflik / opacity <span id="colorOpacityVal">100%</span></label>
+        <input type="range" id="colorOpacitySlider" min="10" max="100" value="100">
+      </div>
+      <div class="bm-group">
+        <label>border-radius <span id="colorRadiusVal">14px</span></label>
+        <input type="range" id="colorRadiusSlider" min="0" max="60" value="14">
+      </div>
+      <div class="code" id="colorCode"></div>
+      <div class="pro-tip"><b>hsl(H, S%, L%)</b> nimani anglatadi? <b>H</b> — rang turi (0-360°, masalan 0=qizil, 120=yashil, 240=ko'k), <b>S</b> — to'yinganlik (0%=kulrang, 100%=yorqin), <b>L</b> — yorug'lik (0%=qora, 100%=oq). Yuqoridagi kod panelida tanlagan rangingizning barcha 3 formatini (hex, rgb, hsl) ko'rasiz.</div>
+      <div class="pro-tip"><b>rgba vs opacity:</b> <code>rgba(255,0,0,0.5)</code> faqat o'sha rangni shaffof qiladi (matn tiniq qoladi). <code>opacity: 0.5</code> esa BUTUN elementni — matnini ham — shaffof qiladi. Professional dasturchilar shu farqni doim eslab qoladi!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOPIC: TYPOGRAPHY ============ -->
+<section class="topic-section" id="topic-typography">
+  <div class="topic-intro">
+    <h2>🔤 Matn va shrift stillari</h2>
+    <p>Matnni chiroyli va o'qish oson qilish uchun <b>font-size</b>, <b>font-weight</b>, <b>text-align</b>, <b>line-height</b> va <b>letter-spacing</b> xususiyatlari ishlatiladi. O'zgartirib, farqni his qiling.</p>
+  </div>
+
+  <div class="lab-2col">
+    <div class="card" style="--accent:var(--sky)">
+      <h2>🔤 Matn namunasi</h2>
+      <div class="type-stage">
+        <p class="type-sample" id="typeSample">Salom! Men Robo — sizga CSS o'rgatishga yordam beraman. Bu matnni turli xil ko'rinishda sozlab ko'ring va farqni his qiling.</p>
       </div>
     </div>
-    <div class="dirpad">
-      <div class="dcell dc-top"><span class="dlabel">⬆ top</span><input type="number" step="4" value="8" data-dir="fixedTop"></div>
-      <div class="dcell dc-left"><span class="dlabel">⬅ left</span><input type="number" step="4" value="" placeholder="—" data-dir="fixedLeft"></div>
-      <div class="dcell dc-mid">📦</div>
-      <div class="dcell dc-right"><span class="dlabel">right ➡</span><input type="number" step="4" value="8" data-dir="fixedRight"></div>
-      <div class="dcell dc-bottom"><span class="dlabel">⬇ bottom</span><input type="number" step="4" value="" placeholder="—" data-dir="fixedBottom"></div>
-    </div>
-    <div class="dpad-flag" id="fixedFlag"></div>
-    <div class="actions">
-      <button class="play-btn" id="fixedBtn" style="--accent:var(--sky)">▶ Aylantirib ko'rsat</button>
-    </div>
-    <div class="note warn"><b>Qoida:</b> top+bottom yoki left+right birga to'ldirilsa, faqat top va faqat left ishlaydi.</div>
-    <div class="code" id="fixedCode"><span class="k">position</span>: <span class="v">fixed</span>;</div>
-  </div>
 
-  <!-- STICKY -->
-  <div class="card" style="--accent:var(--purple)">
-    <h2>🍯 sticky</h2>
-    <p class="desc">Belgilangan joyga yetguncha oddiy yuradi, keyin yopishib qoladi.</p>
-    <div class="demo demo-scroll" id="stickyFrame">
-      <div class="scroll-inner">
-        <div class="chip">Qator 1</div>
-        <div class="chip">Qator 2</div>
-        <div class="float-box sticky-box" id="stickyBox">🍯 MEN</div>
-        <div class="chip">Qator 3</div>
-        <div class="chip">Qator 4</div>
-        <div class="chip">Qator 5</div>
-        <div class="chip">Qator 6</div>
-        <div class="chip">Qator 7</div>
+    <div class="card" style="--accent:var(--mint)">
+      <h2>🎛️ Sozlash</h2>
+      <div class="bm-group">
+        <label>font-size <span id="typeSizeVal">16px</span></label>
+        <input type="range" id="typeSizeSlider" min="10" max="34" value="16">
       </div>
+      <div class="ctrl-group">
+        <label>font-weight</label>
+        <div class="actions">
+          <button class="mini-btn" data-weight="400" style="--accent:var(--mint)">400 oddiy</button>
+          <button class="mini-btn active" data-weight="700" style="--accent:var(--mint)">700 qalin</button>
+          <button class="mini-btn" data-weight="800" style="--accent:var(--mint)">800 juda qalin</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <label>text-align</label>
+        <div class="actions">
+          <button class="mini-btn active" data-align="left" style="--accent:var(--mint)">left</button>
+          <button class="mini-btn" data-align="center" style="--accent:var(--mint)">center</button>
+          <button class="mini-btn" data-align="right" style="--accent:var(--mint)">right</button>
+          <button class="mini-btn" data-align="justify" style="--accent:var(--mint)">justify</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <label>text-decoration</label>
+        <div class="actions">
+          <button class="mini-btn active" data-decor="none" style="--accent:var(--mint)">none</button>
+          <button class="mini-btn" data-decor="underline" style="--accent:var(--mint)">underline</button>
+          <button class="mini-btn" data-decor="line-through" style="--accent:var(--mint)">line-through</button>
+        </div>
+      </div>
+      <div class="bm-group">
+        <label>line-height <span id="typeLineVal">1.5</span></label>
+        <input type="range" id="typeLineSlider" min="10" max="30" value="15">
+      </div>
+      <div class="bm-group">
+        <label>letter-spacing <span id="typeSpaceVal">0px</span></label>
+        <input type="range" id="typeSpaceSlider" min="0" max="10" value="0">
+      </div>
+      <div class="code" id="typeCode"></div>
     </div>
-    <div class="sticky-inputs">
-      <div class="dcell"><span class="dlabel">⬆ top</span><input type="number" step="4" value="0" id="stickyTopInput"></div>
-      <div class="dcell"><span class="dlabel">⬇ bottom</span><input type="number" step="4" value="" placeholder="—" id="stickyBottomInput"></div>
-    </div>
-    <div class="actions">
-      <button class="play-btn" id="stickyBtn" style="--accent:var(--purple)">▶ Aylantirib ko'rsat</button>
-    </div>
-    <div class="note"><b>Farqi:</b> sticky'da top va bottom ikkalasi ham birga ishlashi mumkin (Oltin Qoida bu yerga tegishli emas) — lekin tushunish oson bo'lishi uchun odatda faqat bittasi ishlatiladi.</div>
-    <div class="code" id="stickyCode"><span class="k">position</span>: <span class="v">sticky</span>; <span class="k">top</span>: <span class="v">0px</span>;</div>
   </div>
 
-  <!-- TIP CARD -->
-  <div class="card" style="--accent:var(--muted); background:linear-gradient(160deg,#241f5e,#2c2670);">
-    <h2 style="color:var(--yellow)">🤖 Robo maslahati</h2>
-    <p class="desc" style="color:var(--ink); font-size:13px;">
-      <b style="color:var(--yellow)">top</b> → yuqoridan pastga suradi<br>
-      <b style="color:var(--yellow)">right</b> → o'ngdan chapga suradi<br>
-      <b style="color:var(--yellow)">bottom</b> → pastdan yuqoriga suradi<br>
-      <b style="color:var(--yellow)">left</b> → chapdan o'ngga suradi<br><br>
-      Eslab qoling: <b>static</b> — oddiy, <b>relative</b> — o'z joyidan sal suradi, <b>absolute</b> — butunlay uchib ketadi, <b>fixed</b> — ekranga yopishadi, <b>sticky</b> — scrollda yopishadi. 🎯
-    </p>
+  <div class="grid">
+    <div class="card" style="--accent:var(--sky)">
+      <h2>📏 Bonus: o'lchov birliklari</h2>
+      <p class="desc">font-size va boshqa o'lchamlarni yozishda 4 ta asosiy birlik ishlatiladi:</p>
+      <div class="note"><b>px</b> — piksel. Aniq, qattiq o'lcham (masalan 16px doim 16px).</div>
+      <div class="note"><b>%</b> — foiz. Ota-elementga nisbatan hisoblanadi (masalan padding:50% — ota-elementning yarmi).</div>
+      <div class="note"><b>em</b> — shu elementning o'zining font-size'iga nisbatan. Agar font-size:20px bo'lsa, 2em = 40px.</div>
+      <div class="note"><b>rem</b> — butun sahifaning bosh (root/html) font-size'iga nisbatan, odatda 16px. Shuning uchun 1rem ≈ 16px bo'ladi.</div>
+      <div class="pro-tip"><b>Professional maslahat:</b> turli o'lchamdagi ekranlarga (telefon, planshet, kompyuter) moslashadigan sayt qurishda dasturchilar ko'proq <code>rem</code> va <code>%</code> ishlatadi, chunki ular moslashuvchan. <code>px</code> esa aniq, o'zgarmas o'lchamlar kerak bo'lganda (masalan ikonka o'lchami) qulay.</div>
+    </div>
   </div>
+</section>
 
-</div>
-
-<div class="summary">
-  <h2>⚡ Tezkor xulosa</h2>
-  <div class="pills">
-    <div class="pill" style="--pc:var(--coral)"><b>static</b>Oddiy holat, offsetlarga quloq solmaydi</div>
-    <div class="pill" style="--pc:var(--yellow)"><b>relative</b>Suriladi, joyi bo'sh qoladi</div>
-    <div class="pill" style="--pc:var(--mint)"><b>absolute</b>Navbatdan chiqib, ota-elementga nisbatan joylashadi</div>
-    <div class="pill" style="--pc:var(--sky)"><b>fixed</b>Ekranga (oynaga) mixlanadi</div>
-    <div class="pill" style="--pc:var(--purple)"><b>sticky</b>Scrollda belgilangan joyga yopishadi</div>
-  </div>
-</div>
-
-<footer>Har bir bo'limdagi raqamlarni o'zgartirib mashq qiling — shunday o'rganish eng tez usul! 🤖✨</footer>
+<footer>Tepadagi mavzulardan birini tanlab, tugma va raqamlarni o'zgartirib mashq qiling — shunday o'rganish eng tez usul! 🤖✨</footer>
 
 <script>
+  /* ================= TOPIC TABS ================= */
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.topic-section').forEach(s=>s.classList.remove('active'));
+      document.getElementById('topic-'+btn.dataset.topic).classList.add('active');
+      window.scrollTo({ top:0, behavior:'smooth' });
+    });
+  });
+
+  /* ================= POSITION TOPIC ================= */
   function readVals(prefix){
     const vals = {};
     document.querySelectorAll('[data-dir^="'+prefix+'"]').forEach(inp=>{
@@ -369,7 +914,6 @@
   }
   function getInput(name){ return document.querySelector('[data-dir="'+name+'"]'); }
 
-  // marks the "losing" input (bottom / right) when both opposite sides are filled
   function markConflict(prefix, v, flagEl){
     const topInput = getInput(prefix+'Top');
     const bottomInput = getInput(prefix+'Bottom');
@@ -399,7 +943,7 @@
     }
   }
 
-  /* ---------- STATIC ---------- */
+  /* STATIC */
   const staticBox = document.getElementById('staticBox');
   const staticBubble = document.getElementById('staticBubble');
   document.getElementById('staticBtn').addEventListener('click', ()=>{
@@ -409,7 +953,7 @@
     setTimeout(()=> staticBubble.classList.remove('show'), 1200);
   });
 
-  /* ---------- RELATIVE ---------- */
+  /* RELATIVE */
   const relBox = document.getElementById('relBox');
   const relNote = document.getElementById('relNote');
   const relCode = document.getElementById('relCode');
@@ -422,14 +966,10 @@
     relBox.style.right  = v.right  ? v.right  + 'px' : '';
     relBox.style.bottom = v.bottom ? v.bottom + 'px' : '';
     relBox.style.left   = v.left   ? v.left   + 'px' : '';
-
     relNote.classList.toggle('show', !!(v.top || v.right || v.bottom || v.left));
     markConflict('rel', v, relFlag);
-
     const lines = ['<span class="k">position</span>: <span class="v">relative</span>;'];
-    ['top','right','bottom','left'].forEach(d=>{
-      if(v[d]) lines.push(`<span class="k">${d}</span>: <span class="v">${v[d]}px</span>;`);
-    });
+    ['top','right','bottom','left'].forEach(d=>{ if(v[d]) lines.push(`<span class="k">${d}</span>: <span class="v">${v[d]}px</span>;`); });
     relCode.innerHTML = lines.join('\n');
   }
   relInputs.forEach(inp => inp.addEventListener('input', updateRelative));
@@ -439,7 +979,7 @@
   });
   updateRelative();
 
-  /* ---------- ABSOLUTE ---------- */
+  /* ABSOLUTE */
   const absBox = document.getElementById('absBox');
   const absCode = document.getElementById('absCode');
   const absBtn = document.getElementById('absBtn');
@@ -461,13 +1001,9 @@
     absBox.style.right  = v.right  ? v.right  + 'px' : '';
     absBox.style.bottom = v.bottom ? v.bottom + 'px' : '';
     absBox.style.left   = v.left   ? v.left   + 'px' : '';
-
     markConflict('abs', v, absFlag);
-
     const lines = ['<span class="k">position</span>: <span class="v">absolute</span>;'];
-    ['top','right','bottom','left'].forEach(d=>{
-      if(v[d]) lines.push(`<span class="k">${d}</span>: <span class="v">${v[d]}px</span>;`);
-    });
+    ['top','right','bottom','left'].forEach(d=>{ if(v[d]) lines.push(`<span class="k">${d}</span>: <span class="v">${v[d]}px</span>;`); });
     absCode.innerHTML = lines.join('\n');
   }
   absBtn.addEventListener('click', ()=>{
@@ -479,7 +1015,7 @@
   absInputs.forEach(inp => inp.addEventListener('input', updateAbsolute));
   updateAbsolute();
 
-  /* ---------- FIXED (JS bilan simulyatsiya, xatosiz) ---------- */
+  /* FIXED */
   const fixedFrame = document.getElementById('fixedFrame');
   const fixedBox = document.getElementById('fixedBox');
   const fixedCode = document.getElementById('fixedCode');
@@ -490,7 +1026,6 @@
     const v = readVals('fixed');
     const st = fixedFrame.scrollTop;
     const maxScroll = Math.max(0, fixedFrame.scrollHeight - fixedFrame.clientHeight);
-
     if(v.bottom && !v.top){
       fixedBox.style.bottom = (maxScroll - st + v.bottom) + 'px';
       fixedBox.style.top = '';
@@ -505,25 +1040,20 @@
       fixedBox.style.left = v.left + 'px';
       fixedBox.style.right = '';
     }
-
     markConflict('fixed', v, fixedFlag);
-
     const lines = ['<span class="k">position</span>: <span class="v">fixed</span>;'];
-    ['top','right','bottom','left'].forEach(d=>{
-      if(v[d]) lines.push(`<span class="k">${d}</span>: <span class="v">${v[d]}px</span>;`);
-    });
+    ['top','right','bottom','left'].forEach(d=>{ if(v[d]) lines.push(`<span class="k">${d}</span>: <span class="v">${v[d]}px</span>;`); });
     fixedCode.innerHTML = lines.join('\n');
   }
   fixedFrame.addEventListener('scroll', updateFixed);
   fixedInputs.forEach(inp => inp.addEventListener('input', updateFixed));
   updateFixed();
-
   document.getElementById('fixedBtn').addEventListener('click', ()=>{
     fixedFrame.scrollTo({ top: fixedFrame.scrollHeight, behavior:'smooth' });
     setTimeout(()=> fixedFrame.scrollTo({ top: 0, behavior:'smooth' }), 1700);
   });
 
-  /* ---------- STICKY (tabiiy CSS sticky) ---------- */
+  /* STICKY */
   const stickyFrame = document.getElementById('stickyFrame');
   const stickyBox = document.getElementById('stickyBox');
   const stickyCode = document.getElementById('stickyCode');
@@ -535,7 +1065,6 @@
     const bottom = stickyBottomInput.value === '' ? 0 : (parseInt(stickyBottomInput.value,10) || 0);
     stickyBox.style.top = top + 'px';
     stickyBox.style.bottom = bottom ? bottom + 'px' : '';
-
     const lines = ['<span class="k">position</span>: <span class="v">sticky</span>;', `<span class="k">top</span>: <span class="v">${top}px</span>;`];
     if(bottom) lines.push(`<span class="k">bottom</span>: <span class="v">${bottom}px</span>;`);
     stickyCode.innerHTML = lines.join('\n');
@@ -543,11 +1072,337 @@
   stickyTopInput.addEventListener('input', updateSticky);
   stickyBottomInput.addEventListener('input', updateSticky);
   updateSticky();
-
   document.getElementById('stickyBtn').addEventListener('click', ()=>{
     stickyFrame.scrollTo({ top: stickyFrame.scrollHeight, behavior:'smooth' });
     setTimeout(()=> stickyFrame.scrollTo({ top: 0, behavior:'smooth' }), 1900);
   });
+
+  /* Z-INDEX */
+  const zBox1 = document.getElementById('zBox1');
+  const zBox2 = document.getElementById('zBox2');
+  const zBox3 = document.getElementById('zBox3');
+  const zInput1 = document.getElementById('zInput1');
+  const zInput2 = document.getElementById('zInput2');
+  const zInput3 = document.getElementById('zInput3');
+  const zCode = document.getElementById('zCode');
+
+  function updateZ(){
+    zBox1.style.zIndex = zInput1.value;
+    zBox2.style.zIndex = zInput2.value;
+    zBox3.style.zIndex = zInput3.value;
+    zCode.innerHTML =
+      `<span class="k">.quti-1</span> { <span class="k">position</span>: <span class="v">relative</span>; <span class="k">z-index</span>: <span class="v">${zInput1.value}</span>; }\n` +
+      `<span class="k">.quti-2</span> { <span class="k">position</span>: <span class="v">relative</span>; <span class="k">z-index</span>: <span class="v">${zInput2.value}</span>; }\n` +
+      `<span class="k">.quti-3</span> { <span class="k">position</span>: <span class="v">relative</span>; <span class="k">z-index</span>: <span class="v">${zInput3.value}</span>; }`;
+  }
+  [zInput1, zInput2, zInput3].forEach(inp => inp.addEventListener('input', updateZ));
+  updateZ();
+
+  /* ================= BOX MODEL TOPIC ================= */
+  const bmMargin = document.getElementById('bmMargin');
+  const bmBorder = document.getElementById('bmBorder');
+  const bmPadding = document.getElementById('bmPadding');
+  const bmMarginSlider = document.getElementById('bmMarginSlider');
+  const bmPaddingSlider = document.getElementById('bmPaddingSlider');
+  const bmBorderSlider = document.getElementById('bmBorderSlider');
+  const bmMarginVal = document.getElementById('bmMarginVal');
+  const bmPaddingVal = document.getElementById('bmPaddingVal');
+  const bmBorderVal = document.getElementById('bmBorderVal');
+  const bmCode = document.getElementById('bmCode');
+  let bmStyle = 'solid';
+
+  function updateBM(){
+    const m = bmMarginSlider.value, p = bmPaddingSlider.value, b = bmBorderSlider.value;
+    bmMargin.style.padding = m + 'px';
+    bmPadding.style.padding = p + 'px';
+    bmBorder.style.borderWidth = b + 'px';
+    bmBorder.style.borderStyle = bmStyle;
+    bmMarginVal.textContent = m + 'px';
+    bmPaddingVal.textContent = p + 'px';
+    bmBorderVal.textContent = b + 'px';
+    bmCode.innerHTML = `<span class="k">.box</span> {\n  <span class="k">margin</span>: <span class="v">${m}px</span>;\n  <span class="k">padding</span>: <span class="v">${p}px</span>;\n  <span class="k">border</span>: <span class="v">${b}px ${bmStyle} gold</span>;\n}`;
+  }
+  bmMarginSlider.addEventListener('input', updateBM);
+  bmPaddingSlider.addEventListener('input', updateBM);
+  bmBorderSlider.addEventListener('input', updateBM);
+  document.querySelectorAll('[data-bstyle]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-bstyle]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      bmStyle = btn.dataset.bstyle;
+      updateBM();
+    });
+  });
+  updateBM();
+
+  /* box-sizing professional demo */
+  const bszBox = document.getElementById('bszBox');
+  const bszPadSlider = document.getElementById('bszPadSlider');
+  const bszBorderSlider = document.getElementById('bszBorderSlider');
+  const bszPadVal = document.getElementById('bszPadVal');
+  const bszBorderVal = document.getElementById('bszBorderVal');
+  const bszCode = document.getElementById('bszCode');
+  const bszNote = document.getElementById('bszNote');
+  let bszMode = 'border-box';
+
+  function updateBSZ(){
+    const p = bszPadSlider.value, b = bszBorderSlider.value;
+    bszBox.style.boxSizing = bszMode;
+    bszBox.style.padding = p + 'px';
+    bszBox.style.borderWidth = b + 'px';
+    bszBox.style.borderStyle = 'solid';
+    bszBox.style.borderColor = '#ffe08a';
+    bszPadVal.textContent = p + 'px';
+    bszBorderVal.textContent = b + 'px';
+
+    const totalIfContent = 120 + Number(p)*2 + Number(b)*2;
+    const realTotal = bszMode === 'border-box' ? 120 : totalIfContent;
+
+    bszCode.innerHTML = `<span class="k">.box</span> {\n  <span class="k">box-sizing</span>: <span class="v">${bszMode}</span>;\n  <span class="k">width</span>: <span class="v">120px</span>;\n  <span class="k">padding</span>: <span class="v">${p}px</span>;\n  <span class="k">border</span>: <span class="v">${b}px solid</span>;\n}`;
+    bszNote.innerHTML = bszMode === 'border-box'
+      ? `<b>border-box:</b> ekranda ko'rinadigan umumiy kenglik hamon <b>120px</b> — padding va border shu 120px ICHIGA sig'ib ketadi.`
+      : `<b>content-box:</b> ekranda ko'rinadigan umumiy kenglik endi <b>${totalIfContent}px</b> ga o'sib ketdi! (120 + padding×2 + border×2) — bu ko'pincha kutilmagan xatolarga sabab bo'ladi.`;
+  }
+  document.querySelectorAll('[data-bsz]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-bsz]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      bszMode = btn.dataset.bsz;
+      updateBSZ();
+    });
+  });
+  bszPadSlider.addEventListener('input', updateBSZ);
+  bszBorderSlider.addEventListener('input', updateBSZ);
+  updateBSZ();
+
+  /* ================= FLEXBOX TOPIC ================= */
+  const flexStage = document.getElementById('flexStage');
+  const flexCode = document.getElementById('flexCode');
+  const flexState = { direction:'row', justify:'flex-start', align:'stretch', wrap:'nowrap' };
+
+  function applyFlex(){
+    flexStage.style.flexDirection = flexState.direction;
+    flexStage.style.justifyContent = flexState.justify;
+    flexStage.style.alignItems = flexState.align;
+    flexStage.style.flexWrap = flexState.wrap;
+    flexCode.innerHTML = `<span class="k">.container</span> {\n  <span class="k">display</span>: <span class="v">flex</span>;\n  <span class="k">flex-direction</span>: <span class="v">${flexState.direction}</span>;\n  <span class="k">justify-content</span>: <span class="v">${flexState.justify}</span>;\n  <span class="k">align-items</span>: <span class="v">${flexState.align}</span>;\n  <span class="k">flex-wrap</span>: <span class="v">${flexState.wrap}</span>;\n}`;
+  }
+  document.querySelectorAll('#topic-flexbox .mini-btn[data-prop]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const prop = btn.dataset.prop;
+      document.querySelectorAll(`#topic-flexbox .mini-btn[data-prop="${prop}"]`).forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      flexState[prop] = btn.dataset.val;
+      applyFlex();
+    });
+  });
+  applyFlex();
+
+  /* ================= DISPLAY TOPIC ================= */
+  const dispTarget = document.getElementById('dispTarget');
+  const dispCode = document.getElementById('dispCode');
+  const dispNote = document.getElementById('dispNote');
+  const dispNotes = {
+    inline: "inline — element matn ichida oddiy so'zdek oqadi; width/height belgilasangiz ham brauzer ularga e'tibor bermaydi.",
+    block: "block — element o'z qatoriga o'tadi (matn undan oldin va keyin uziladi), width/height to'liq ishlaydi.",
+    'inline-block': "inline-block — matn ichida qoladi (qatorga o'tmaydi), lekin width/height inline'dan farqli o'laroq to'liq ishlaydi.",
+    none: "none — element butunlay yo'qoladi, xuddi u umuman yozilmagandek, joyi ham bo'sh qolmaydi."
+  };
+  document.querySelectorAll('#topic-display .mini-btn[data-disp]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('#topic-display .mini-btn[data-disp]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const val = btn.dataset.disp;
+      dispTarget.style.display = val;
+      dispNote.textContent = dispNotes[val];
+      dispCode.innerHTML = `<span class="k">display</span>: <span class="v">${val}</span>;`;
+    });
+  });
+
+  /* display:none vs visibility:hidden taqqoslash */
+  const dispNoneTarget = document.getElementById('dispNoneTarget');
+  const dispVisTarget = document.getElementById('dispVisTarget');
+  const dispCompareBtn = document.getElementById('dispCompareBtn');
+  let dispHidden = false;
+  dispCompareBtn.addEventListener('click', ()=>{
+    dispHidden = !dispHidden;
+    dispNoneTarget.style.display = dispHidden ? 'none' : '';
+    dispVisTarget.style.visibility = dispHidden ? 'hidden' : 'visible';
+    dispCompareBtn.textContent = dispHidden ? '◀ Qaytadan ko\'rsatish' : '▶ Yashirish / Ko\'rsatish';
+  });
+
+  /* ================= GRID TOPIC ================= */
+  const gridStage = document.getElementById('gridStage');
+  const gridGapSlider = document.getElementById('gridGapSlider');
+  const gridGapVal = document.getElementById('gridGapVal');
+  const gridCode = document.getElementById('gridCode');
+  const gridItem1 = document.getElementById('gridItem1');
+  const gridSpanBtn = document.getElementById('gridSpanBtn');
+  let gridCols = 'repeat(2, 1fr)';
+  let gridSpanOn = false;
+
+  function updateGrid(){
+    gridStage.style.gridTemplateColumns = gridCols;
+    gridStage.style.gap = gridGapSlider.value + 'px';
+    gridGapVal.textContent = gridGapSlider.value + 'px';
+    gridItem1.classList.toggle('span2', gridSpanOn);
+    const lines = [
+      '<span class="k">.container</span> {',
+      `  <span class="k">display</span>: <span class="v">grid</span>;`,
+      `  <span class="k">grid-template-columns</span>: <span class="v">${gridCols}</span>;`,
+      `  <span class="k">gap</span>: <span class="v">${gridGapSlider.value}px</span>;`,
+      '}'
+    ];
+    if(gridSpanOn){
+      lines.push('', '<span class="k">.item-1</span> {', `  <span class="k">grid-column</span>: <span class="v">span 2</span>;`, '}');
+    }
+    gridCode.innerHTML = lines.join('\n');
+  }
+  document.querySelectorAll('#topic-grid .mini-btn[data-cols]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('#topic-grid .mini-btn[data-cols]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      gridCols = btn.dataset.cols;
+      updateGrid();
+    });
+  });
+  gridGapSlider.addEventListener('input', updateGrid);
+  gridSpanBtn.addEventListener('click', ()=>{
+    gridSpanOn = !gridSpanOn;
+    gridSpanBtn.classList.toggle('active', gridSpanOn);
+    updateGrid();
+  });
+  updateGrid();
+
+  /* ================= COLORS TOPIC ================= */
+  const colorBox = document.getElementById('colorBox');
+  const colorPicker = document.getElementById('colorPicker');
+  const colorOpacitySlider = document.getElementById('colorOpacitySlider');
+  const colorOpacityVal = document.getElementById('colorOpacityVal');
+  const colorRadiusSlider = document.getElementById('colorRadiusSlider');
+  const colorRadiusVal = document.getElementById('colorRadiusVal');
+  const colorCode = document.getElementById('colorCode');
+  let currentColor = '#FF6B6B';
+  let bgType = 'solid';
+
+  function hexToRgb(hex){
+    const h = hex.replace('#','');
+    const r = parseInt(h.substring(0,2),16);
+    const g = parseInt(h.substring(2,4),16);
+    const b = parseInt(h.substring(4,6),16);
+    return {r,g,b};
+  }
+
+  function rgbToHsl(r,g,b){
+    r/=255; g/=255; b/=255;
+    const max = Math.max(r,g,b), min = Math.min(r,g,b);
+    let h, s, l = (max+min)/2;
+    if(max === min){ h = s = 0; }
+    else{
+      const d = max-min;
+      s = l > 0.5 ? d/(2-max-min) : d/(max+min);
+      switch(max){
+        case r: h = (g-b)/d + (g<b?6:0); break;
+        case g: h = (b-r)/d + 2; break;
+        default: h = (r-g)/d + 4;
+      }
+      h /= 6;
+    }
+    return { h: Math.round(h*360), s: Math.round(s*100), l: Math.round(l*100) };
+  }
+
+  function updateColor(){
+    const op = colorOpacitySlider.value / 100;
+    const rad = colorRadiusSlider.value;
+    const {r,g,b} = hexToRgb(currentColor);
+    const hsl = rgbToHsl(r,g,b);
+    let bgCss;
+    if(bgType === 'gradient'){
+      colorBox.style.background = `linear-gradient(135deg, rgba(${r},${g},${b},${op}), rgba(255,255,255,${op*0.25}))`;
+      bgCss = `linear-gradient(135deg, ${currentColor}, #ffffff)`;
+    } else {
+      colorBox.style.background = `rgba(${r},${g},${b},${op})`;
+      bgCss = `rgba(${r}, ${g}, ${b}, ${op})`;
+    }
+    colorBox.style.borderRadius = rad + 'px';
+    colorOpacityVal.textContent = colorOpacitySlider.value + '%';
+    colorRadiusVal.textContent = rad + 'px';
+    colorCode.innerHTML = `<span class="k">.box</span> {\n  <span class="k">background</span>: <span class="v">${bgCss}</span>;\n  <span class="k">border-radius</span>: <span class="v">${rad}px</span>;\n}\n\n<span class="k">/* xuddi shu rang boshqa formatlarda: */</span>\n<span class="k">hex</span>:  <span class="v">${currentColor}</span>\n<span class="k">rgb</span>:  <span class="v">rgb(${r}, ${g}, ${b})</span>\n<span class="k">hsl</span>:  <span class="v">hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)</span>`;
+  }
+  document.querySelectorAll('.swatch').forEach(sw=>{
+    sw.addEventListener('click', ()=>{
+      document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+      sw.classList.add('active');
+      currentColor = sw.dataset.color;
+      colorPicker.value = currentColor;
+      updateColor();
+    });
+  });
+  colorPicker.addEventListener('input', ()=>{
+    document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+    currentColor = colorPicker.value.toUpperCase();
+    updateColor();
+  });
+  document.querySelectorAll('[data-bgtype]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-bgtype]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      bgType = btn.dataset.bgtype;
+      updateColor();
+    });
+  });
+  colorOpacitySlider.addEventListener('input', updateColor);
+  colorRadiusSlider.addEventListener('input', updateColor);
+  updateColor();
+
+  /* ================= TYPOGRAPHY TOPIC ================= */
+  const typeSample = document.getElementById('typeSample');
+  const typeSizeSlider = document.getElementById('typeSizeSlider');
+  const typeSizeVal = document.getElementById('typeSizeVal');
+  const typeLineSlider = document.getElementById('typeLineSlider');
+  const typeLineVal = document.getElementById('typeLineVal');
+  const typeSpaceSlider = document.getElementById('typeSpaceSlider');
+  const typeSpaceVal = document.getElementById('typeSpaceVal');
+  const typeCode = document.getElementById('typeCode');
+  let typeWeight = '700', typeAlign = 'left', typeDecor = 'none';
+
+  function updateType(){
+    const size = typeSizeSlider.value;
+    const line = (typeLineSlider.value / 10).toFixed(1);
+    const space = typeSpaceSlider.value;
+    typeSample.style.fontSize = size + 'px';
+    typeSample.style.fontWeight = typeWeight;
+    typeSample.style.textAlign = typeAlign;
+    typeSample.style.textDecoration = typeDecor;
+    typeSample.style.lineHeight = line;
+    typeSample.style.letterSpacing = space + 'px';
+    typeSizeVal.textContent = size + 'px';
+    typeLineVal.textContent = line;
+    typeSpaceVal.textContent = space + 'px';
+    typeCode.innerHTML = `<span class="k">p</span> {\n  <span class="k">font-size</span>: <span class="v">${size}px</span>;\n  <span class="k">font-weight</span>: <span class="v">${typeWeight}</span>;\n  <span class="k">text-align</span>: <span class="v">${typeAlign}</span>;\n  <span class="k">text-decoration</span>: <span class="v">${typeDecor}</span>;\n  <span class="k">line-height</span>: <span class="v">${line}</span>;\n  <span class="k">letter-spacing</span>: <span class="v">${space}px</span>;\n}`;
+  }
+  document.querySelectorAll('[data-weight]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-weight]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active'); typeWeight = btn.dataset.weight; updateType();
+    });
+  });
+  document.querySelectorAll('[data-align]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-align]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active'); typeAlign = btn.dataset.align; updateType();
+    });
+  });
+  document.querySelectorAll('[data-decor]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-decor]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active'); typeDecor = btn.dataset.decor; updateType();
+    });
+  });
+  typeSizeSlider.addEventListener('input', updateType);
+  typeLineSlider.addEventListener('input', updateType);
+  typeSpaceSlider.addEventListener('input', updateType);
+  updateType();
 </script>
 
 </body>
