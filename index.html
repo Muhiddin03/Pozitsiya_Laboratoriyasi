@@ -44,6 +44,60 @@
   .tab-btn:hover{ transform:translateY(-2px); }
   .tab-btn:focus-visible{ outline:3px solid var(--yellow); outline-offset:2px; }
   .tab-btn.active{ background:var(--yellow); color:#171340; border-color:var(--yellow); box-shadow:0 8px 18px rgba(255,217,102,.3); }
+  .tab-btn.visited:not(.active){ border-color:rgba(79,221,166,.5); }
+  .tab-check{ display:none; margin-left:4px; color:var(--mint); }
+  .tab-btn.visited .tab-check{ display:inline; }
+  .tab-btn.active .tab-check{ color:#171340; }
+
+  @media (max-width:640px){ .tab-btn{ font-size:12.5px; padding:8px 13px; } }
+
+  .progress-wrap{ max-width:1240px; margin:2px auto 0; padding:0 22px; display:flex; align-items:center; gap:10px; }
+  .progress-bar{ flex:1; height:8px; background:var(--surface); border-radius:999px; overflow:hidden; }
+  .progress-fill{ height:100%; background:linear-gradient(90deg,var(--mint),var(--sky)); width:0%; transition:width .4s ease; border-radius:999px; }
+  .progress-label{ font-size:11.5px; font-weight:800; color:var(--muted); white-space:nowrap; font-family:'JetBrains Mono',monospace; }
+
+  .topic-section.active{ animation: topicFade .35s ease; }
+  @keyframes topicFade{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:translateY(0);} }
+
+  .next-nav{ max-width:1240px; margin:22px auto 0; padding:0 22px; display:flex; justify-content:center; }
+  .next-btn{
+    background:linear-gradient(120deg,var(--yellow),#ffb85c); color:#171340; border:none; border-radius:999px;
+    font-family:'Baloo 2',sans-serif; font-weight:800; font-size:14.5px; padding:12px 26px; cursor:pointer;
+    box-shadow:0 10px 22px rgba(255,217,102,.25); transition:transform .15s ease;
+  }
+  .next-btn:hover{ transform:translateY(-2px) scale(1.02); }
+  .next-btn:focus-visible{ outline:3px solid #fff; outline-offset:2px; }
+
+  /* QUIZ */
+  .quiz-card{ }
+  .quiz-q{ font-size:14px; font-weight:800; color:var(--ink); margin:0; }
+  .quiz-options{ display:flex; flex-direction:column; gap:8px; }
+  .quiz-opt{
+    text-align:left; background:#171340; border:2px solid rgba(255,255,255,.14); border-radius:10px;
+    padding:10px 14px; color:var(--ink); font-family:'Nunito',sans-serif; font-weight:700; font-size:13px;
+    cursor:pointer; transition:.15s ease;
+  }
+  .quiz-opt:hover:not(:disabled){ border-color:var(--accent); transform:translateX(3px); }
+  .quiz-opt:disabled{ cursor:default; }
+  .quiz-opt.correct{ border-color:var(--mint); background:rgba(79,221,166,.16); }
+  .quiz-opt.wrong{ border-color:var(--coral); background:rgba(255,107,107,.16); opacity:.8; }
+  .quiz-feedback{
+    font-size:12.5px; font-weight:700; color:var(--ink); background:rgba(255,255,255,.06); border-radius:8px;
+    padding:0 10px; font-weight:700; max-height:0; opacity:0; overflow:hidden; transition:.25s ease;
+  }
+  .quiz-feedback.show{ padding:9px 10px; max-height:200px; opacity:1; }
+  .quiz-feedback .qf-icon{ margin-right:4px; }
+
+  /* SCROLL TO TOP */
+  .scroll-top-btn{
+    position:fixed; bottom:20px; right:18px; width:48px; height:48px; border-radius:50%;
+    background:var(--yellow); color:#171340; border:none; font-size:20px; font-weight:800; cursor:pointer;
+    box-shadow:0 10px 22px rgba(0,0,0,.35); opacity:0; pointer-events:none; transform:translateY(10px);
+    transition:opacity .25s ease, transform .25s ease; z-index:25;
+  }
+  .scroll-top-btn.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+  .scroll-top-btn:hover{ transform:translateY(-3px); }
+  .scroll-top-btn:focus-visible{ outline:3px solid #fff; outline-offset:2px; }
 
   .topic-section{ display:none; }
   .topic-section.active{ display:block; }
@@ -306,14 +360,19 @@
 </div>
 
 <nav class="topic-tabs" id="topicTabs">
-  <button class="tab-btn active" data-topic="position">📍 Position</button>
-  <button class="tab-btn" data-topic="boxmodel">📦 Box Model</button>
-  <button class="tab-btn" data-topic="flexbox">🧩 Flexbox</button>
-  <button class="tab-btn" data-topic="display">👁️ Display</button>
-  <button class="tab-btn" data-topic="grid">🗂️ Grid</button>
-  <button class="tab-btn" data-topic="colors">🎨 Ranglar</button>
-  <button class="tab-btn" data-topic="typography">🔤 Matn</button>
+  <button class="tab-btn active" data-topic="position">📍 Position<span class="tab-check">✓</span></button>
+  <button class="tab-btn" data-topic="boxmodel">📦 Box Model<span class="tab-check">✓</span></button>
+  <button class="tab-btn" data-topic="flexbox">🧩 Flexbox<span class="tab-check">✓</span></button>
+  <button class="tab-btn" data-topic="display">👁️ Display<span class="tab-check">✓</span></button>
+  <button class="tab-btn" data-topic="grid">🗂️ Grid<span class="tab-check">✓</span></button>
+  <button class="tab-btn" data-topic="colors">🎨 Ranglar<span class="tab-check">✓</span></button>
+  <button class="tab-btn" data-topic="typography">🔤 Matn<span class="tab-check">✓</span></button>
 </nav>
+
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-label" id="progressLabel">1 / 7 mavzu ko'rildi</span>
+</div>
 
 <!-- ============ TOPIC: POSITION ============ -->
 <section class="topic-section active" id="topic-position">
@@ -501,6 +560,20 @@
       <div class="pill" style="--pc:var(--purple)"><b>sticky</b>Scrollda belgilangan joyga yopishadi</div>
     </div>
   </div>
+  <div class="grid">
+    <div class="card quiz-card" style="--accent:var(--coral)">
+      <h2>🧠 Bilimingizni tekshiring!</h2>
+      <p class="quiz-q">Qaysi position turi elementni navbatdan butunlay chiqarib, eng yaqin joylashgan (positioned) ota-elementga nisbatan joylashtiradi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">static</button>
+        <button class="quiz-opt" data-correct="true">absolute</button>
+        <button class="quiz-opt" data-correct="false">sticky</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri javob — <b>absolute</b>. U navbatdan butunlay chiqib, eng yaqin "positioned" (static bo'lmagan) ota-elementga nisbatan joylashadi.</span></div>
+    </div>
+  </div>
+
+  <div class="next-nav"><button class="next-btn" data-next="boxmodel">Keyingi mavzu: 📦 Box Model →</button></div>
 </section>
 
 <!-- ============ TOPIC: BOX MODEL ============ -->
@@ -581,6 +654,20 @@
       <div class="pro-tip" id="bszNote"></div>
     </div>
   </div>
+  <div class="grid">
+    <div class="card quiz-card" style="--accent:var(--yellow)">
+      <h2>🧠 Bilimingizni tekshiring!</h2>
+      <p class="quiz-q">Content bilan border orasidagi bo'shliq (ICHKI bo'shliq) nima deb ataladi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">margin</button>
+        <button class="quiz-opt" data-correct="true">padding</button>
+        <button class="quiz-opt" data-correct="false">border</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri javob — <b>padding</b>. Margin esa border’dan TASHQARIDAGI bo'shliqdir.</span></div>
+    </div>
+  </div>
+
+  <div class="next-nav"><button class="next-btn" data-next="flexbox">Keyingi mavzu: 🧩 Flexbox →</button></div>
 </section>
 
 <!-- ============ TOPIC: FLEXBOX ============ -->
@@ -655,6 +742,20 @@
       <div class="pro-tip"><b>flex-grow / flex-shrink / flex-basis</b> — bu 3 xususiyat elementning "cho'zilish", "torayish" va "boshlang'ich o'lchami"ni belgilaydi. Professional dasturchilar ko'pincha ularni qisqa yozuvda <span style="font-family:'JetBrains Mono',monospace;">flex: 1;</span> deb yozadi — bu "qolgan bo'sh joyni teng bo'lib ol" degani.</div>
     </div>
   </div>
+  <div class="grid">
+    <div class="card quiz-card" style="--accent:var(--mint)">
+      <h2>🧠 Bilimingizni tekshiring!</h2>
+      <p class="quiz-q">display:flex qo'yilgan konteynerda elementlarni GORIZONTAL markazga joylashtirish uchun nima yozish kerak?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">text-align: center;</button>
+        <button class="quiz-opt" data-correct="true">justify-content: center;</button>
+        <button class="quiz-opt" data-correct="false">position: center;</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri javob — <b>justify-content: center;</b>. Bu flex-direction qatoriga (odatda gorizontal) mos ravishda elementlarni markazlashtiradi. Eslatma: <b>position: center</b> degan qiymat CSS'da umuman mavjud emas!</span></div>
+    </div>
+  </div>
+
+  <div class="next-nav"><button class="next-btn" data-next="display">Keyingi mavzu: 👁️ Display →</button></div>
 </section>
 
 <!-- ============ TOPIC: DISPLAY ============ -->
@@ -713,6 +814,20 @@
       <div class="pro-tip"><b>Farqi:</b> <span style="color:var(--coral)">display:none</span> elementni butunlay olib tashlaydi — uning joyi ham yo'qoladi, chap va o'ng qutilar bir-biriga yaqinlashadi. <span style="color:var(--mint)">visibility:hidden</span> esa elementni faqat ko'rinmas qiladi — joyi bo'sh bo'lib turaveradi, chap va o'ng qutilar joyida qoladi.</div>
     </div>
   </div>
+  <div class="grid">
+    <div class="card quiz-card" style="--accent:var(--sky)">
+      <h2>🧠 Bilimingizni tekshiring!</h2>
+      <p class="quiz-q"><b>display: none</b> bilan <b>visibility: hidden</b> orasidagi asosiy farq nima?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="true">none joyni ham olib tashlaydi, hidden joyni bo'sh saqlaydi</button>
+        <button class="quiz-opt" data-correct="false">ikkalasi ham bir xil ishlaydi</button>
+        <button class="quiz-opt" data-correct="false">hidden elementni butunlay o'chirib yuboradi</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! <b>display:none</b> — elementning joyi ham yo'qoladi. <b>visibility:hidden</b> — element ko'rinmaydi, lekin joyi bo'sh bo'lib qolaveradi.</span></div>
+    </div>
+  </div>
+
+  <div class="next-nav"><button class="next-btn" data-next="grid">Keyingi mavzu: 🗂️ Grid →</button></div>
 </section>
 
 <!-- ============ TOPIC: GRID ============ -->
@@ -762,6 +877,20 @@
       <div class="pro-tip"><b>Qachon Grid, qachon Flexbox?</b> Bitta yo'nalishda (masalan faqat qator) joylashtirsangiz — Flexbox qulay. Butun sahifa maketini (header, sidebar, kontent, footer) qurayotganda — Grid professional tanlov.</div>
     </div>
   </div>
+  <div class="grid">
+    <div class="card quiz-card" style="--accent:var(--purple)">
+      <h2>🧠 Bilimingizni tekshiring!</h2>
+      <p class="quiz-q"><span style="font-family:'JetBrains Mono',monospace;">grid-template-columns: repeat(3, 1fr);</span> nimani anglatadi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="true">3ta teng kenglikdagi ustun</button>
+        <button class="quiz-opt" data-correct="false">3ta qator</button>
+        <button class="quiz-opt" data-correct="false">3 pikselli kenglik</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! <b>repeat(3, 1fr)</b> — "3 marta 1fr (teng bo'lak) takrorla" degani, ya'ni 3ta bir xil kenglikdagi ustun hosil bo'ladi.</span></div>
+    </div>
+  </div>
+
+  <div class="next-nav"><button class="next-btn" data-next="colors">Keyingi mavzu: 🎨 Ranglar →</button></div>
 </section>
 
 <!-- ============ TOPIC: COLORS ============ -->
@@ -816,6 +945,20 @@
       <div class="pro-tip"><b>rgba vs opacity:</b> <code>rgba(255,0,0,0.5)</code> faqat o'sha rangni shaffof qiladi (matn tiniq qoladi). <code>opacity: 0.5</code> esa BUTUN elementni — matnini ham — shaffof qiladi. Professional dasturchilar shu farqni doim eslab qoladi!</div>
     </div>
   </div>
+  <div class="grid">
+    <div class="card quiz-card" style="--accent:var(--coral)">
+      <h2>🧠 Bilimingizni tekshiring!</h2>
+      <p class="quiz-q"><span style="font-family:'JetBrains Mono',monospace;">rgba(255, 0, 0, 0.5)</span> dagi oxirgi <b>0.5</b> nimani bildiradi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="true">rangning shaffofligi (alpha)</button>
+        <button class="quiz-opt" data-correct="false">rangning yorqinligi</button>
+        <button class="quiz-opt" data-correct="false">rangning kengligi</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! rgba'dagi 4-son (0 dan 1 gacha) — <b>alpha</b>, ya'ni shaffoflik darajasi. 0 — butunlay shaffof, 1 — butunlay tiniq (shaffof emas).</span></div>
+    </div>
+  </div>
+
+  <div class="next-nav"><button class="next-btn" data-next="typography">Keyingi mavzu: 🔤 Matn →</button></div>
 </section>
 
 <!-- ============ TOPIC: TYPOGRAPHY ============ -->
@@ -887,19 +1030,99 @@
       <div class="pro-tip"><b>Professional maslahat:</b> turli o'lchamdagi ekranlarga (telefon, planshet, kompyuter) moslashadigan sayt qurishda dasturchilar ko'proq <code>rem</code> va <code>%</code> ishlatadi, chunki ular moslashuvchan. <code>px</code> esa aniq, o'zgarmas o'lchamlar kerak bo'lganda (masalan ikonka o'lchami) qulay.</div>
     </div>
   </div>
+  <div class="grid">
+    <div class="card quiz-card" style="--accent:var(--sky)">
+      <h2>🧠 Bilimingizni tekshiring!</h2>
+      <p class="quiz-q">Agar bosh (html) elementning font-size'i 16px bo'lsa, <b>2rem</b> necha pikselga teng bo'ladi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="true">32px</button>
+        <button class="quiz-opt" data-correct="false">16px</button>
+        <button class="quiz-opt" data-correct="false">2px</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! <b>rem</b> — bosh (root) elementning font-size'iga nisbatan hisoblanadi. 16px × 2 = <b>32px</b>.</span></div>
+    </div>
+  </div>
+
+  <div class="next-nav"><button class="next-btn" id="finishBtn" data-next="position">🎉 Barcha mavzularni tugatdim — boshidan qaytadan ko'rish</button></div>
 </section>
 
 <footer>Tepadagi mavzulardan birini tanlab, tugma va raqamlarni o'zgartirib mashq qiling — shunday o'rganish eng tez usul! 🤖✨</footer>
 
+<button class="scroll-top-btn" id="scrollTopBtn" aria-label="Yuqoriga qaytish">⬆</button>
+
 <script>
-  /* ================= TOPIC TABS ================= */
+  /* ================= TOPIC TABS + PROGRESS ================= */
+  const TOPIC_ORDER = ['position','boxmodel','flexbox','display','grid','colors','typography'];
+  const STORAGE_KEY = 'css_darslari_visited_v1';
+  let visited = new Set();
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    visited = new Set(saved);
+  } catch(e){ visited = new Set(); }
+
+  function saveVisited(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify([...visited])); } catch(e){ /* localStorage yo'q bo'lsa ham sayt ishlayveradi */ }
+  }
+
+  function updateProgressUI(){
+    document.querySelectorAll('.tab-btn').forEach(b=>{
+      b.classList.toggle('visited', visited.has(b.dataset.topic));
+    });
+    const pct = Math.round((visited.size / TOPIC_ORDER.length) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = visited.size + ' / ' + TOPIC_ORDER.length + ' mavzu ko\'rildi';
+  }
+
+  function switchTopic(name){
+    document.querySelectorAll('.tab-btn').forEach(b=> b.classList.toggle('active', b.dataset.topic === name));
+    document.querySelectorAll('.topic-section').forEach(s=> s.classList.remove('active'));
+    const target = document.getElementById('topic-' + name);
+    if(!target) return;
+    target.classList.add('active');
+    visited.add(name);
+    saveVisited();
+    updateProgressUI();
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+
   document.querySelectorAll('.tab-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.topic-section').forEach(s=>s.classList.remove('active'));
-      document.getElementById('topic-'+btn.dataset.topic).classList.add('active');
-      window.scrollTo({ top:0, behavior:'smooth' });
+    btn.addEventListener('click', ()=> switchTopic(btn.dataset.topic));
+  });
+  document.querySelectorAll('.next-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> switchTopic(btn.dataset.next));
+  });
+
+  // birinchi mavzuni ko'rilgan deb belgilash va progressni chizish
+  visited.add('position');
+  saveVisited();
+  updateProgressUI();
+
+  /* SCROLL-TO-TOP TUGMASI */
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  window.addEventListener('scroll', ()=>{
+    scrollTopBtn.classList.toggle('show', window.scrollY > 380);
+  });
+  scrollTopBtn.addEventListener('click', ()=> window.scrollTo({ top:0, behavior:'smooth' }));
+
+  /* UNIVERSAL QUIZ LOGIKASI */
+  document.querySelectorAll('.quiz-options').forEach(group=>{
+    const feedback = group.parentElement.querySelector('.quiz-feedback');
+    group.querySelectorAll('.quiz-opt').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        if(group.classList.contains('answered')) return;
+        group.classList.add('answered');
+        const isCorrect = btn.dataset.correct === 'true';
+        group.querySelectorAll('.quiz-opt').forEach(b=>{
+          b.disabled = true;
+          if(b.dataset.correct === 'true') b.classList.add('correct');
+        });
+        if(!isCorrect) btn.classList.add('wrong');
+        if(feedback){
+          const icon = feedback.querySelector('.qf-icon');
+          if(icon) icon.textContent = isCorrect ? '✅' : '❌';
+          feedback.classList.add('show');
+        }
+      });
     });
   });
 
