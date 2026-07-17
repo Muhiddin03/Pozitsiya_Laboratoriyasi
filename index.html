@@ -99,6 +99,58 @@
   .scroll-top-btn:hover{ transform:translateY(-3px); }
   .scroll-top-btn:focus-visible{ outline:3px solid #fff; outline-offset:2px; }
 
+  /* ANIMATION TOPIC */
+  .anim-stage{ background:#100d2e; border-radius:12px; padding:24px; border:2px dashed rgba(255,255,255,.12); min-height:170px; display:flex; align-items:center; justify-content:center; }
+  .trans-box{
+    width:190px; padding:22px 14px; border-radius:14px; background:linear-gradient(135deg,var(--coral),#ff9a6b);
+    color:#221d55; font-weight:800; text-align:center; cursor:pointer; font-size:13px; user-select:none;
+  }
+  .trans-box.triggered{ transform:scale(1.12) rotate(3deg); background:linear-gradient(135deg,var(--mint),#1fb98a); border-radius:34px; }
+  .anim-box{
+    width:90px; height:90px; border-radius:16px; background:linear-gradient(135deg,var(--sky),#2b7fe0);
+    color:#06172e; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:26px;
+  }
+  @keyframes bounceAnim{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-26px); } }
+  @keyframes spinAnim{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+  @keyframes pulseAnim{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.3); } }
+
+  /* CERTIFICATE */
+  .cert-toggle-wrap{ max-width:1240px; margin:6px auto 0; padding:0 22px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .cert-name-input{
+    background:var(--surface); border:2px solid rgba(255,255,255,.14); border-radius:999px; color:var(--ink);
+    padding:8px 16px; font-family:'Nunito',sans-serif; font-weight:700; font-size:13px; min-width:200px;
+  }
+  .cert-name-input::placeholder{ color:var(--muted); }
+  .cert-btn{
+    background:var(--purple); color:#171340; border:none; border-radius:999px; font-family:'Baloo 2',sans-serif;
+    font-weight:700; font-size:13px; padding:9px 18px; cursor:pointer; transition:transform .15s ease;
+  }
+  .cert-btn:hover{ transform:translateY(-2px); }
+  .cert-wrap{ max-width:1240px; margin:14px auto 0; padding:0 22px; display:none; }
+  .cert-wrap.show{ display:block; }
+  .cert-paper{
+    background:linear-gradient(160deg,#2c2670,#221d59); border:3px solid var(--yellow); border-radius:20px;
+    padding:32px; text-align:center; box-shadow:0 20px 44px rgba(0,0,0,.35);
+  }
+  .cert-paper .cert-badge{ font-size:44px; }
+  .cert-paper h2{ color:var(--yellow); font-size:26px; margin-top:8px; }
+  .cert-paper .cert-name{ font-size:22px; font-weight:800; color:var(--ink); margin:10px 0; font-family:'Baloo 2',sans-serif; }
+  .cert-paper .cert-sub{ color:var(--muted); font-weight:700; font-size:13px; margin-bottom:16px; }
+  .cert-topics{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:14px 0; }
+  .cert-topic-pill{ background:rgba(79,221,166,.14); border:1px solid var(--mint); color:var(--mint); font-size:11.5px; font-weight:800; padding:6px 12px; border-radius:999px; }
+  .cert-topic-pill.missed{ background:rgba(255,107,107,.1); border-color:var(--coral); color:var(--coral); }
+  .cert-score{ font-size:15px; font-weight:800; color:var(--yellow); margin:12px 0; }
+  .cert-date{ color:var(--muted); font-size:12px; font-weight:700; margin-top:6px; }
+  .cert-actions{ margin-top:18px; display:flex; gap:10px; justify-content:center; }
+
+  @media print{
+    .topic-tabs, .hero, .cert-toggle-wrap, .scroll-top-btn, .cert-actions, footer, .progress-wrap{ display:none !important; }
+    .topic-section{ display:none !important; }
+    body{ background:#fff; color:#000; }
+    .cert-wrap{ display:block !important; margin:0; padding:0; }
+    .cert-paper{ border-color:#333; box-shadow:none; }
+  }
+
   .topic-section{ display:none; }
   .topic-section.active{ display:block; }
 
@@ -367,11 +419,33 @@
   <button class="tab-btn" data-topic="grid">🗂️ Grid<span class="tab-check">✓</span></button>
   <button class="tab-btn" data-topic="colors">🎨 Ranglar<span class="tab-check">✓</span></button>
   <button class="tab-btn" data-topic="typography">🔤 Matn<span class="tab-check">✓</span></button>
+  <button class="tab-btn" data-topic="animation">🎬 Animatsiya<span class="tab-check">✓</span></button>
 </nav>
 
 <div class="progress-wrap">
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-  <span class="progress-label" id="progressLabel">1 / 7 mavzu ko'rildi</span>
+  <span class="progress-label" id="progressLabel">1 / 8 mavzu ko'rildi</span>
+</div>
+
+<div class="cert-toggle-wrap">
+  <input type="text" id="studentNameInput" class="cert-name-input" placeholder="✏️ Ismingizni yozing...">
+  <button class="cert-btn" id="certToggleBtn">🎓 Sertifikatimni ko'rish</button>
+</div>
+
+<div class="cert-wrap" id="certWrap">
+  <div class="cert-paper" id="certPaperEl">
+    <div class="cert-badge">🏆</div>
+    <h2>MUVAFFAQIYAT SERTIFIKATI</h2>
+    <p class="cert-sub">ushbu sertifikat quyidagi o'quvchiga beriladi:</p>
+    <div class="cert-name" id="certName">Ism kiritilmagan</div>
+    <p class="cert-sub">CSS & HTML asoslarini Robo bilan muvaffaqiyatli o'rgangani uchun</p>
+    <div class="cert-topics" id="certTopics"></div>
+    <div class="cert-score" id="certScore">Quiz natijasi: 0 / 0</div>
+    <div class="cert-date" id="certDate"></div>
+    <div class="cert-actions">
+      <button class="play-btn" id="certPrintBtn" style="--accent:var(--yellow)">📥 PDF qilib yuklab olish</button>
+    </div>
+  </div>
 </div>
 
 <!-- ============ TOPIC: POSITION ============ -->
@@ -570,6 +644,22 @@
         <button class="quiz-opt" data-correct="false">sticky</button>
       </div>
       <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri javob — <b>absolute</b>. U navbatdan butunlay chiqib, eng yaqin "positioned" (static bo'lmagan) ota-elementga nisbatan joylashadi.</span></div>
+
+      <p class="quiz-q">2) Agar relative yoki absolute elementda <b>top</b> va <b>bottom</b> ikkalasi ham to'ldirilsa, qaysi biri ishlaydi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="true">top</button>
+        <button class="quiz-opt" data-correct="false">bottom</button>
+        <button class="quiz-opt" data-correct="false">ikkalasi teng ishlaydi</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! Bu — Oltin Qoida: top va bottom bir vaqtda to'ldirilsa, faqat <b>top</b> ishlaydi, bottom e'tiborga olinmaydi.</span></div>
+
+      <p class="quiz-q">3) Qaysi position turida element ekranga (oynaga) doimiy yopishib qoladi va scroll qilganda ham joyidan qimirlamaydi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">relative</button>
+        <button class="quiz-opt" data-correct="true">fixed</button>
+        <button class="quiz-opt" data-correct="false">static</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! <b>fixed</b> — elementni ekranga "mixlab" qo'yadi, sahifani qanchalik aylantirsangiz ham u joyidan qimirlamaydi.</span></div>
     </div>
   </div>
 
@@ -664,6 +754,22 @@
         <button class="quiz-opt" data-correct="false">border</button>
       </div>
       <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri javob — <b>padding</b>. Margin esa border’dan TASHQARIDAGI bo'shliqdir.</span></div>
+
+      <p class="quiz-q">2) box-sizing: border-box qo'yilganda, width xususiyati nimalarni o'z ichiga oladi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">faqat content</button>
+        <button class="quiz-opt" data-correct="true">content + padding + border</button>
+        <button class="quiz-opt" data-correct="false">faqat border</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! border-box'da width — padding va borderni ham ICHIGA oladi, shuning uchun quti "kattalashib ketmaydi".</span></div>
+
+      <p class="quiz-q">3) 4 qatlamning eng TASHQARISIDA qaysi biri joylashgan?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">padding</button>
+        <button class="quiz-opt" data-correct="true">margin</button>
+        <button class="quiz-opt" data-correct="false">content</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! Tartib: content → padding → border → <b>margin</b> (eng tashqarisi).</span></div>
     </div>
   </div>
 
@@ -752,6 +858,22 @@
         <button class="quiz-opt" data-correct="false">position: center;</button>
       </div>
       <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri javob — <b>justify-content: center;</b>. Bu flex-direction qatoriga (odatda gorizontal) mos ravishda elementlarni markazlashtiradi. Eslatma: <b>position: center</b> degan qiymat CSS'da umuman mavjud emas!</span></div>
+
+      <p class="quiz-q">2) Flex itemlarni bir-biridan teng masofada, ammo chetlarida bo'shliqsiz joylashtirish uchun qaysi qiymat ishlatiladi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="true">space-between</button>
+        <button class="quiz-opt" data-correct="false">center</button>
+        <button class="quiz-opt" data-correct="false">flex-start</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! <b>space-between</b> — birinchi va oxirgi element chetga tegib turadi, o'rtadagilar teng bo'shliqqa ega bo'ladi.</span></div>
+
+      <p class="quiz-q">3) flex-direction: column qo'yilsa, elementlar qaysi yo'nalishda joylashadi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">gorizontal (yon-yonma)</button>
+        <button class="quiz-opt" data-correct="true">vertikal (tepadan-pastga)</button>
+        <button class="quiz-opt" data-correct="false">diagonal</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! <b>column</b> — "ustun" degani, elementlar tepadan pastga qarab joylashadi.</span></div>
     </div>
   </div>
 
@@ -824,6 +946,22 @@
         <button class="quiz-opt" data-correct="false">hidden elementni butunlay o'chirib yuboradi</button>
       </div>
       <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! <b>display:none</b> — elementning joyi ham yo'qoladi. <b>visibility:hidden</b> — element ko'rinmaydi, lekin joyi bo'sh bo'lib qolaveradi.</span></div>
+
+      <p class="quiz-q">2) inline elementga width:200px yozsangiz, natija qanday bo'ladi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">200px kenglik qo'llanadi</button>
+        <button class="quiz-opt" data-correct="true">e'tiborga olinmaydi (brauzer uni e'tiborsiz qoldiradi)</button>
+        <button class="quiz-opt" data-correct="false">sahifada xato chiqadi</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! inline elementlar width/height'ni umuman qabul qilmaydi — bu display'ning muhim cheklovi.</span></div>
+
+      <p class="quiz-q">3) inline-block, oddiy inline'dan qaysi jihati bilan afzalroq?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="true">matn ichida qoladi VA width/height ishlaydi</button>
+        <button class="quiz-opt" data-correct="false">hech qanday farqi yo'q</button>
+        <button class="quiz-opt" data-correct="false">har doim to'liq qatorni egallaydi</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! inline-block — inline va block'ning "eng yaxshi tomonlarini" birlashtiradi.</span></div>
     </div>
   </div>
 
@@ -887,6 +1025,22 @@
         <button class="quiz-opt" data-correct="false">3 pikselli kenglik</button>
       </div>
       <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! <b>repeat(3, 1fr)</b> — "3 marta 1fr (teng bo'lak) takrorla" degani, ya'ni 3ta bir xil kenglikdagi ustun hosil bo'ladi.</span></div>
+
+      <p class="quiz-q">2) gap xususiyati nimani belgilaydi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">katak ichidagi bo'shliqni</button>
+        <button class="quiz-opt" data-correct="true">kataklar orasidagi bo'shliqni</button>
+        <button class="quiz-opt" data-correct="false">katak rangini</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! <b>gap</b> — grid (yoki flex) kataklari orasiga bo'shliq qo'shadi.</span></div>
+
+      <p class="quiz-q">3) grid-column: span 2; nimani anglatadi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="true">element 2 ta ustunni birlashtirib egallaydi</button>
+        <button class="quiz-opt" data-correct="false">element 2px kenglikda bo'ladi</button>
+        <button class="quiz-opt" data-correct="false">element 2-ustunga o'tib ketadi</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! <b>span 2</b> — element 2 ta katakni birlashtirib, kengroq joy egallaydi (masalan banner uchun qulay).</span></div>
     </div>
   </div>
 
@@ -955,6 +1109,22 @@
         <button class="quiz-opt" data-correct="false">rangning kengligi</button>
       </div>
       <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! rgba'dagi 4-son (0 dan 1 gacha) — <b>alpha</b>, ya'ni shaffoflik darajasi. 0 — butunlay shaffof, 1 — butunlay tiniq (shaffof emas).</span></div>
+
+      <p class="quiz-q">2) hsl(0, 100%, 50%) qaysi rangni bildiradi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="true">qizil</button>
+        <button class="quiz-opt" data-correct="false">yashil</button>
+        <button class="quiz-opt" data-correct="false">ko'k</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! H (hue) = 0° — bu doim <b>qizil</b>. 120°=yashil, 240°=ko'k.</span></div>
+
+      <p class="quiz-q">3) opacity:0.5 bilan rgba(...,0.5) orasidagi farq nima?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="true">opacity BUTUN elementni (matnini ham) shaffof qiladi, rgba faqat o'sha rangni</button>
+        <button class="quiz-opt" data-correct="false">ikkalasi aynan bir xil ishlaydi</button>
+        <button class="quiz-opt" data-correct="false">opacity faqat rasmlarda ishlaydi</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! Bu — professional dasturchilar doim eslab qoladigan muhim farq.</span></div>
     </div>
   </div>
 
@@ -1040,6 +1210,121 @@
         <button class="quiz-opt" data-correct="false">2px</button>
       </div>
       <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! <b>rem</b> — bosh (root) elementning font-size'iga nisbatan hisoblanadi. 16px × 2 = <b>32px</b>.</span></div>
+
+      <p class="quiz-q">2) 1em qanday hisoblanadi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="false">doim 16px'ga teng</button>
+        <button class="quiz-opt" data-correct="true">shu elementning o'z font-size'iga nisbatan</button>
+        <button class="quiz-opt" data-correct="false">ota html elementiga nisbatan (bu — rem uchun to'g'ri)</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! <b>em</b> — o'zining joriy elementi font-size'iga bog'liq, <b>rem</b> esa — bosh (root) elementga bog'liq.</span></div>
+
+      <p class="quiz-q">3) text-align: justify nima qiladi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="true">matnni ikkala chetga tekislaydi (gazeta uslubi)</button>
+        <button class="quiz-opt" data-correct="false">matnni markazga qo'yadi</button>
+        <button class="quiz-opt" data-correct="false">matn rangini o'zgartiradi</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! <b>justify</b> — har bir qatorni chap va o'ng chetgacha "cho'zib" tekislaydi, xuddi gazeta va kitoblardagi kabi.</span></div>
+    </div>
+  </div>
+
+  <div class="next-nav"><button class="next-btn" data-next="animation">Keyingi mavzu: 🎬 Animatsiya →</button></div>
+</section>
+
+<!-- ============ TOPIC: ANIMATION ============ -->
+<section class="topic-section" id="topic-animation">
+  <div class="topic-intro">
+    <h2>🎬 Animatsiya va Transition</h2>
+    <p>CSS elementlarni "jonlantirish" uchun 2 usul beradi: <b>transition</b> (bir holatdan ikkinchisiga silliq o'tish, sichqoncha bosilganda kabi) va <b>animation</b> (@keyframes orqali o'z-o'zidan, davomiy harakat).</p>
+  </div>
+
+  <div class="lab-2col">
+    <div class="card" style="--accent:var(--coral)">
+      <h2>🖱️ Transition (bosib ko'ring!)</h2>
+      <div class="anim-stage">
+        <div class="trans-box" id="transBox">MENI BOSING! 👆</div>
+      </div>
+      <div class="note">Transition ishlashi uchun albatta bir <b>trigger</b> (sabab) kerak — sichqoncha bosish, hover, yoki JavaScript orqali klass o'zgarishi.</div>
+    </div>
+
+    <div class="card" style="--accent:var(--yellow)">
+      <h2>🎛️ Sozlash</h2>
+      <div class="bm-group">
+        <label>transition-duration <span id="transDurVal">0.3s</span></label>
+        <input type="range" id="transDurSlider" min="1" max="20" value="3">
+      </div>
+      <div class="ctrl-group">
+        <label>transition-timing-function</label>
+        <div class="actions">
+          <button class="mini-btn active" data-timing="ease" style="--accent:var(--yellow)">ease</button>
+          <button class="mini-btn" data-timing="linear" style="--accent:var(--yellow)">linear</button>
+          <button class="mini-btn" data-timing="ease-in" style="--accent:var(--yellow)">ease-in</button>
+          <button class="mini-btn" data-timing="ease-out" style="--accent:var(--yellow)">ease-out</button>
+        </div>
+      </div>
+      <div class="code" id="transCode"></div>
+      <div class="pro-tip"><b>ease</b> — sekin boshlanib, sekin tugaydi (eng tabiiy, standart). <b>linear</b> — boshidan oxirigacha bir xil tezlik (robot kabi "sun'iy"). Professional dasturchilar deyarli har doim <code style="font-family:'JetBrains Mono',monospace;">ease</code> yoki <code style="font-family:'JetBrains Mono',monospace;">ease-in-out</code> ishlatadi — tabiiyroq ko'rinadi.</div>
+    </div>
+  </div>
+
+  <div class="lab-2col">
+    <div class="card" style="--accent:var(--mint)">
+      <h2>🎞️ Animation (@keyframes)</h2>
+      <div class="anim-stage">
+        <div class="anim-box" id="animBox">🤖</div>
+      </div>
+      <div class="actions">
+        <button class="play-btn" id="animPlayBtn" style="--accent:var(--mint)">▶ Qayta ishga tushirish</button>
+      </div>
+    </div>
+
+    <div class="card" style="--accent:var(--sky)">
+      <h2>🎛️ Sozlash</h2>
+      <div class="ctrl-group">
+        <label>animatsiya turi</label>
+        <div class="actions">
+          <button class="mini-btn active" data-anim="bounceAnim" style="--accent:var(--sky)">sakrash</button>
+          <button class="mini-btn" data-anim="spinAnim" style="--accent:var(--sky)">aylanish</button>
+          <button class="mini-btn" data-anim="pulseAnim" style="--accent:var(--sky)">pulsatsiya</button>
+          <button class="mini-btn" data-anim="shakeAnim" style="--accent:var(--sky)">titrash</button>
+        </div>
+      </div>
+      <div class="bm-group">
+        <label>animation-duration <span id="animDurVal">1s</span></label>
+        <input type="range" id="animDurSlider" min="3" max="30" value="10">
+      </div>
+      <div class="ctrl-group">
+        <label>animation-iteration-count</label>
+        <div class="actions">
+          <button class="mini-btn active" data-iter="1" style="--accent:var(--sky)">1 marta</button>
+          <button class="mini-btn" data-iter="infinite" style="--accent:var(--sky)">cheksiz (infinite)</button>
+        </div>
+      </div>
+      <div class="code" id="animCode"></div>
+      <div class="pro-tip"><b>transition vs animation:</b> transition — faqat 2 holat orasida (boshlang'ich → oxirgi), trigger kerak. animation — @keyframes orqali istalgancha oraliq holatlarni belgilaydi, trigger kerak emas, o'zi ishga tushishi va cheksiz aylanishi mumkin (masalan yuklanish charxi — loading spinner).</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card quiz-card" style="--accent:var(--coral)">
+      <h2>🧠 Bilimingizni tekshiring!</h2>
+
+      <p class="quiz-q">1) transition ishlashi uchun nima kerak?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="true">Biror xususiyat o'zgarishi kerak (masalan hover yoki klass almashishi)</button>
+        <button class="quiz-opt" data-correct="false">Hech narsa kerak emas, sahifa ochilishi bilan o'zi ishlayveradi</button>
+        <button class="quiz-opt" data-correct="false">Faqat rangni o'zgartirishda ishlaydi</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! Transition — 2 holat orasidagi FARQni silliqlashtiradi, shuning uchun albatta bir "trigger" (sabab) kerak.</span></div>
+
+      <p class="quiz-q">2) <span style="font-family:'JetBrains Mono',monospace;">animation-iteration-count: infinite;</span> nimani bildiradi?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-correct="true">Animatsiya cheksiz (to'xtamasdan) takrorlanadi</button>
+        <button class="quiz-opt" data-correct="false">Animatsiya faqat 1 marta ishlaydi</button>
+        <button class="quiz-opt" data-correct="false">Animatsiya butunlay o'chirib qo'yiladi</button>
+      </div>
+      <div class="quiz-feedback"><span class="qf-icon"></span><span>To'g'ri! <b>infinite</b> — "cheksiz" degani, animatsiya to'xtamasdan qayta-qayta ishlayveradi (masalan loading charxlari shunday ishlaydi).</span></div>
     </div>
   </div>
 
@@ -1050,18 +1335,30 @@
 
 <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Yuqoriga qaytish">⬆</button>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 <script>
   /* ================= TOPIC TABS + PROGRESS ================= */
-  const TOPIC_ORDER = ['position','boxmodel','flexbox','display','grid','colors','typography'];
+  const TOPIC_ORDER = ['position','boxmodel','flexbox','display','grid','colors','typography','animation'];
   const STORAGE_KEY = 'css_darslari_visited_v1';
+  const SCORE_KEY = 'css_darslari_score_v1';
+  const NAME_KEY = 'css_darslari_name_v1';
   let visited = new Set();
+  let quizScore = 0, quizTotal = 0;
   try{
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     visited = new Set(saved);
+    const savedScore = JSON.parse(localStorage.getItem(SCORE_KEY) || '{"score":0,"total":0}');
+    quizScore = savedScore.score || 0;
+    quizTotal = savedScore.total || 0;
   } catch(e){ visited = new Set(); }
 
   function saveVisited(){
     try{ localStorage.setItem(STORAGE_KEY, JSON.stringify([...visited])); } catch(e){ /* localStorage yo'q bo'lsa ham sayt ishlayveradi */ }
+  }
+  function saveQuizScore(){
+    try{ localStorage.setItem(SCORE_KEY, JSON.stringify({score:quizScore, total:quizTotal})); } catch(e){ /* ok */ }
+    updateCertPreview();
   }
 
   function updateProgressUI(){
@@ -1071,7 +1368,192 @@
     const pct = Math.round((visited.size / TOPIC_ORDER.length) * 100);
     document.getElementById('progressFill').style.width = pct + '%';
     document.getElementById('progressLabel').textContent = visited.size + ' / ' + TOPIC_ORDER.length + ' mavzu ko\'rildi';
+    updateCertPreview();
   }
+
+  /* SERTIFIKAT */
+  const TOPIC_LABELS = {
+    position:'📍 Position', boxmodel:'📦 Box Model', flexbox:'🧩 Flexbox', display:'👁️ Display',
+    grid:'🗂️ Grid', colors:'🎨 Ranglar', typography:'🔤 Matn', animation:'🎬 Animatsiya'
+  };
+  const studentNameInput = document.getElementById('studentNameInput');
+  const certWrap = document.getElementById('certWrap');
+  const certToggleBtn = document.getElementById('certToggleBtn');
+
+  try{
+    const savedName = localStorage.getItem(NAME_KEY);
+    if(savedName) studentNameInput.value = savedName;
+  } catch(e){ /* ok */ }
+
+  function updateCertPreview(){
+    const nameEl = document.getElementById('certName');
+    const topicsEl = document.getElementById('certTopics');
+    const scoreEl = document.getElementById('certScore');
+    const dateEl = document.getElementById('certDate');
+    if(!nameEl) return;
+    const name = studentNameInput.value.trim();
+    nameEl.textContent = name || 'Ism kiritilmagan';
+    topicsEl.innerHTML = TOPIC_ORDER.map(t=>{
+      const seen = visited.has(t);
+      return `<span class="cert-topic-pill${seen?'':' missed'}">${seen?'✓':'✗'} ${TOPIC_LABELS[t]}</span>`;
+    }).join('');
+    scoreEl.textContent = `Quiz natijasi: ${quizScore} / ${quizTotal}` + (quizTotal>0 ? ` (${Math.round(quizScore/quizTotal*100)}%)` : '');
+    const today = new Date();
+    dateEl.textContent = 'Sana: ' + today.toLocaleDateString('uz-UZ');
+  }
+
+  studentNameInput.addEventListener('input', ()=>{
+    try{ localStorage.setItem(NAME_KEY, studentNameInput.value); } catch(e){ /* ok */ }
+    updateCertPreview();
+  });
+  certToggleBtn.addEventListener('click', ()=>{
+    certWrap.classList.toggle('show');
+    if(certWrap.classList.contains('show')){
+      updateCertPreview();
+      certWrap.scrollIntoView({ behavior:'smooth', block:'center' });
+    }
+  });
+  /* Sertifikatni to'g'ridan-to'g'ri <canvas> orqali o'zimiz chizamiz —
+     hech qanday tashqi kutubxonaga (rasm olish/screenshot) bog'liq emas, shuning uchun har doim ishlaydi. */
+  function roundRectPath(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+
+  function drawCertificateCanvas(){
+    const W = 1000, H = 680;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    // fon
+    const grad = ctx.createLinearGradient(0,0,W,H);
+    grad.addColorStop(0,'#2c2670'); grad.addColorStop(1,'#1a1747');
+    ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+
+    // tashqi chegara
+    ctx.strokeStyle = '#FFD966'; ctx.lineWidth = 7;
+    ctx.strokeRect(18,18,W-36,H-36);
+    ctx.strokeStyle = 'rgba(255,217,102,0.35)'; ctx.lineWidth = 2;
+    ctx.strokeRect(30,30,W-60,H-60);
+
+    ctx.textAlign = 'center';
+
+    // belgi
+    ctx.font = '58px sans-serif';
+    ctx.fillStyle = '#FFD966';
+    ctx.fillText('🏆', W/2, 118);
+
+    // sarlavha
+    ctx.font = '800 32px "Baloo 2", sans-serif';
+    ctx.fillStyle = '#FFD966';
+    ctx.fillText('MUVAFFAQIYAT SERTIFIKATI', W/2, 165);
+
+    ctx.font = '700 15px sans-serif';
+    ctx.fillStyle = '#BDB6E8';
+    ctx.fillText("ushbu sertifikat quyidagi o'quvchiga beriladi:", W/2, 195);
+
+    // ism
+    const name = (studentNameInput.value.trim() || 'Ism kiritilmagan');
+    ctx.font = '800 30px "Baloo 2", sans-serif';
+    ctx.fillStyle = '#F5F3FF';
+    ctx.fillText(name, W/2, 240);
+
+    ctx.font = '700 14px sans-serif';
+    ctx.fillStyle = '#BDB6E8';
+    wrapText(ctx, "CSS & HTML asoslarini Robo bilan muvaffaqiyatli o'rgangani uchun", W/2, 268, 700, 18);
+
+    // mavzu belgilari (pill)
+    ctx.font = '700 13px sans-serif';
+    let px = 90, py = 315, rowH = 34, maxRight = W-90;
+    TOPIC_ORDER.forEach(t=>{
+      const seen = visited.has(t);
+      const label = (seen?'✓ ':'✗ ') + TOPIC_LABELS[t];
+      const textW = ctx.measureText(label).width;
+      const pillW = textW + 26;
+      if(px + pillW > maxRight){ px = 90; py += rowH; }
+      ctx.fillStyle = seen ? 'rgba(79,221,166,0.16)' : 'rgba(255,107,107,0.12)';
+      ctx.strokeStyle = seen ? '#4FDDA6' : '#FF6B6B';
+      ctx.lineWidth = 1.5;
+      roundRectPath(ctx, px, py, pillW, 26, 13);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = seen ? '#4FDDA6' : '#FF6B6B';
+      ctx.textAlign = 'left';
+      ctx.fillText(label, px+13, py+18);
+      ctx.textAlign = 'center';
+      px += pillW + 10;
+    });
+
+    py += rowH + 30;
+    ctx.font = '800 19px sans-serif';
+    ctx.fillStyle = '#FFD966';
+    const scoreText = `Quiz natijasi: ${quizScore} / ${quizTotal}` + (quizTotal>0 ? ` (${Math.round(quizScore/quizTotal*100)}%)` : '');
+    ctx.fillText(scoreText, W/2, py);
+
+    py += 34;
+    ctx.font = '700 13px sans-serif';
+    ctx.fillStyle = '#BDB6E8';
+    ctx.fillText('Sana: ' + new Date().toLocaleDateString('uz-UZ'), W/2, py);
+
+    py += 40;
+    ctx.font = '700 12px sans-serif';
+    ctx.fillStyle = 'rgba(189,182,232,0.6)';
+    ctx.fillText('CSS & HTML Darslari — Robo bilan o\'rganamiz 🤖', W/2, py);
+
+    return canvas;
+  }
+
+  function wrapText(ctx, text, cx, y, maxWidth, lineHeight){
+    const words = text.split(' ');
+    let line = '', lines = [];
+    words.forEach(word=>{
+      const test = line ? line + ' ' + word : word;
+      if(ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = word; }
+      else{ line = test; }
+    });
+    if(line) lines.push(line);
+    lines.forEach((l,i)=> ctx.fillText(l, cx, y + i*lineHeight));
+  }
+
+  document.getElementById('certPrintBtn').addEventListener('click', ()=>{
+    const btn = document.getElementById('certPrintBtn');
+    if(!certWrap.classList.contains('show')) certWrap.classList.add('show');
+    updateCertPreview();
+    const originalText = btn.textContent;
+    const name = (studentNameInput.value.trim() || 'talaba').replace(/\s+/g,'-');
+
+    try{
+      const canvas = drawCertificateCanvas();
+      const imgData = canvas.toDataURL('image/png');
+
+      if(window.jspdf && window.jspdf.jsPDF){
+        // jsPDF mavjud bo'lsa — haqiqiy PDF fayl qilib beramiz
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation:'landscape', unit:'px', format:[canvas.width, canvas.height] });
+        pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
+        pdf.save(`sertifikat-${name}.pdf`);
+        btn.textContent = '✅ PDF yuklab olindi!';
+      } else {
+        // jsPDF yuklanmagan bo'lsa (internet yo'q va h.k.) — chiroyli rasm (PNG) qilib beramiz
+        const link = document.createElement('a');
+        link.href = imgData;
+        link.download = `sertifikat-${name}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        btn.textContent = '✅ Rasm qilib yuklab olindi!';
+      }
+    } catch(err){
+      console.error('Sertifikat xatosi:', err);
+      btn.textContent = '❌ Xatolik yuz berdi, qayta urinib ko\'ring';
+    }
+    setTimeout(()=>{ btn.textContent = originalText; }, 2200);
+  });
 
   function switchTopic(name){
     document.querySelectorAll('.tab-btn').forEach(b=> b.classList.toggle('active', b.dataset.topic === name));
@@ -1104,9 +1586,10 @@
   });
   scrollTopBtn.addEventListener('click', ()=> window.scrollTo({ top:0, behavior:'smooth' }));
 
-  /* UNIVERSAL QUIZ LOGIKASI */
+  /* UNIVERSAL QUIZ LOGIKASI (bir nechta savolni qo'llab-quvvatlaydi) */
   document.querySelectorAll('.quiz-options').forEach(group=>{
-    const feedback = group.parentElement.querySelector('.quiz-feedback');
+    const feedback = group.nextElementSibling && group.nextElementSibling.classList.contains('quiz-feedback')
+      ? group.nextElementSibling : null;
     group.querySelectorAll('.quiz-opt').forEach(btn=>{
       btn.addEventListener('click', ()=>{
         if(group.classList.contains('answered')) return;
@@ -1117,6 +1600,9 @@
           if(b.dataset.correct === 'true') b.classList.add('correct');
         });
         if(!isCorrect) btn.classList.add('wrong');
+        quizTotal++;
+        if(isCorrect) quizScore++;
+        saveQuizScore();
         if(feedback){
           const icon = feedback.querySelector('.qf-icon');
           if(icon) icon.textContent = isCorrect ? '✅' : '❌';
@@ -1626,6 +2112,70 @@
   typeLineSlider.addEventListener('input', updateType);
   typeSpaceSlider.addEventListener('input', updateType);
   updateType();
+
+  /* ================= ANIMATION TOPIC ================= */
+  const transBox = document.getElementById('transBox');
+  const transDurSlider = document.getElementById('transDurSlider');
+  const transDurVal = document.getElementById('transDurVal');
+  const transCode = document.getElementById('transCode');
+  let transTiming = 'ease';
+
+  function updateTrans(){
+    const dur = (transDurSlider.value / 10).toFixed(1);
+    transBox.style.transition = `all ${dur}s ${transTiming}`;
+    transDurVal.textContent = dur + 's';
+    transCode.innerHTML = `<span class="k">.box</span> {\n  <span class="k">transition</span>: <span class="v">all ${dur}s ${transTiming}</span>;\n}\n<span class="k">.box:hover, .box.active</span> {\n  <span class="k">transform</span>: <span class="v">scale(1.12) rotate(3deg)</span>;\n}`;
+  }
+  transBox.addEventListener('click', ()=>{
+    transBox.classList.toggle('triggered');
+  });
+  document.querySelectorAll('[data-timing]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-timing]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      transTiming = btn.dataset.timing;
+      updateTrans();
+    });
+  });
+  transDurSlider.addEventListener('input', updateTrans);
+  updateTrans();
+
+  const animBox = document.getElementById('animBox');
+  const animDurSlider = document.getElementById('animDurSlider');
+  const animDurVal = document.getElementById('animDurVal');
+  const animCode = document.getElementById('animCode');
+  const animPlayBtn = document.getElementById('animPlayBtn');
+  let animType = 'bounceAnim';
+  let animIter = '1';
+
+  function playAnim(){
+    const dur = (animDurSlider.value / 10).toFixed(1);
+    animDurVal.textContent = dur + 's';
+    animBox.style.animation = 'none';
+    void animBox.offsetWidth; /* animatsiyani qayta ishga tushirish uchun */
+    animBox.style.animation = `${animType} ${dur}s ease ${animIter}`;
+    const niceName = { bounceAnim:'sakrash', spinAnim:'aylanish', pulseAnim:'pulsatsiya', shakeAnim:'titrash' }[animType];
+    animCode.innerHTML = `<span class="k">.box</span> {\n  <span class="k">animation</span>: <span class="v">${animType} ${dur}s ease ${animIter}</span>;\n}\n<span class="k">/* @keyframes ${animType} — "${niceName}" effekti */</span>`;
+  }
+  document.querySelectorAll('[data-anim]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-anim]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      animType = btn.dataset.anim;
+      playAnim();
+    });
+  });
+  document.querySelectorAll('[data-iter]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-iter]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      animIter = btn.dataset.iter;
+      playAnim();
+    });
+  });
+  animDurSlider.addEventListener('input', playAnim);
+  animPlayBtn.addEventListener('click', playAnim);
+  playAnim();
 </script>
 
 </body>
