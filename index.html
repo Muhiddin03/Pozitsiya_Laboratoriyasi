@@ -129,18 +129,43 @@
   .cert-wrap{ max-width:1240px; margin:14px auto 0; padding:0 22px; display:none; }
   .cert-wrap.show{ display:block; }
   .cert-paper{
-    background:linear-gradient(160deg,#2c2670,#221d59); border:3px solid var(--yellow); border-radius:20px;
-    padding:32px; text-align:center; box-shadow:0 20px 44px rgba(0,0,0,.35);
+    position:relative;
+    background: linear-gradient(160deg,#FBF6E9,#F3EAD3);
+    border:6px solid #B8860B; border-radius:8px;
+    box-shadow: 0 0 0 3px #F3EAD3 inset, 0 0 0 5px #D4AF37 inset, 0 20px 44px rgba(0,0,0,.4);
+    padding:46px 40px 34px; text-align:center; color:#241D46;
   }
-  .cert-paper .cert-badge{ font-size:44px; }
-  .cert-paper h2{ color:var(--yellow); font-size:26px; margin-top:8px; }
-  .cert-paper .cert-name{ font-size:22px; font-weight:800; color:var(--ink); margin:10px 0; font-family:'Baloo 2',sans-serif; }
-  .cert-paper .cert-sub{ color:var(--muted); font-weight:700; font-size:13px; margin-bottom:16px; }
-  .cert-topics{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:14px 0; }
-  .cert-topic-pill{ background:rgba(79,221,166,.14); border:1px solid var(--mint); color:var(--mint); font-size:11.5px; font-weight:800; padding:6px 12px; border-radius:999px; }
-  .cert-topic-pill.missed{ background:rgba(255,107,107,.1); border-color:var(--coral); color:var(--coral); }
-  .cert-score{ font-size:15px; font-weight:800; color:var(--yellow); margin:12px 0; }
-  .cert-date{ color:var(--muted); font-size:12px; font-weight:700; margin-top:6px; }
+  .cert-corner{ position:absolute; width:16px; height:16px; background:#B8860B; transform:rotate(45deg); }
+  .cert-corner.tl{ top:14px; left:14px; } .cert-corner.tr{ top:14px; right:14px; }
+  .cert-corner.bl{ bottom:14px; left:14px; } .cert-corner.br{ bottom:14px; right:14px; }
+  .cert-seal{
+    width:92px; height:92px; border:3px solid #B8860B; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; margin:0 auto 6px; position:relative;
+  }
+  .cert-seal::before{ content:''; position:absolute; inset:7px; border:1.5px solid #D4AF37; border-radius:50%; }
+  .cert-seal span{ font-size:38px; }
+  .cert-kicker{ font-family:Georgia,'Times New Roman',serif; letter-spacing:4px; font-size:12px; color:#8a6d1a; font-weight:700; margin:10px 0 2px; text-transform:uppercase; }
+  .cert-paper h2{ font-family:'Baloo 2',Georgia,serif; color:#241D46; font-size:27px; margin:2px 0 8px; }
+  .cert-divider{ display:flex; align-items:center; gap:10px; justify-content:center; width:240px; margin:6px auto 14px; }
+  .cert-divider span{ flex:1; height:1px; background:#B8860B; }
+  .cert-divider i{ color:#B8860B; font-style:normal; font-size:13px; }
+  .cert-paper .cert-sub{ color:#5b5140; font-weight:600; font-size:13px; margin:0 auto 4px; font-style:italic; max-width:520px; }
+  .cert-paper .cert-name{
+    font-family:'Baloo 2',Georgia,serif; font-size:30px; font-weight:800; color:#1F2A44;
+    padding-bottom:8px; border-bottom:1.5px solid #B8860B; display:inline-block; margin:14px auto 16px;
+  }
+  .cert-topics{
+    display:grid; grid-template-columns:repeat(2,minmax(200px,1fr)); gap:7px 26px;
+    max-width:620px; margin:8px auto 18px; text-align:left;
+  }
+  .cert-topic-pill{ background:none; border:none; color:#2F855A; font-size:12.5px; font-weight:700; padding:0; border-radius:0; }
+  .cert-topic-pill.missed{ background:none; border:none; color:#B33A3A; }
+  .cert-score{ font-size:17px; font-weight:800; color:#8a6d1a; font-family:Georgia,serif; margin:10px 0 4px; }
+  .cert-sign-row{ display:flex; justify-content:space-between; margin-top:30px; padding:0 10px; flex-wrap:wrap; gap:14px; }
+  .cert-sign{ text-align:center; flex:1; min-width:160px; }
+  .cert-sign .cert-sign-line{ width:80%; max-width:180px; height:1px; background:#8a6d1a; margin:0 auto 6px; }
+  .cert-sign .cert-sign-label{ font-size:11.5px; color:#5b5140; font-weight:700; font-family:Georgia,serif; }
+  .cert-id{ margin-top:22px; font-size:10.5px; color:rgba(90,80,60,.65); font-family:Georgia,serif; letter-spacing:.5px; }
   .cert-actions{ margin-top:18px; display:flex; gap:10px; justify-content:center; }
 
   @media print{
@@ -434,14 +459,33 @@
 
 <div class="cert-wrap" id="certWrap">
   <div class="cert-paper" id="certPaperEl">
-    <div class="cert-badge">🏆</div>
+    <span class="cert-corner tl"></span><span class="cert-corner tr"></span>
+    <span class="cert-corner bl"></span><span class="cert-corner br"></span>
+
+    <div class="cert-seal"><span>🏆</span></div>
+    <div class="cert-kicker">Certificate of Achievement</div>
     <h2>MUVAFFAQIYAT SERTIFIKATI</h2>
+    <div class="cert-divider"><span></span><i>❖</i><span></span></div>
+
     <p class="cert-sub">ushbu sertifikat quyidagi o'quvchiga beriladi:</p>
     <div class="cert-name" id="certName">Ism kiritilmagan</div>
-    <p class="cert-sub">CSS & HTML asoslarini Robo bilan muvaffaqiyatli o'rgangani uchun</p>
+    <p class="cert-sub">CSS &amp; HTML asoslarini Robo bilan quyidagi mavzular bo'yicha<br>muvaffaqiyatli o'rgangani uchun taqdim etiladi</p>
+
     <div class="cert-topics" id="certTopics"></div>
-    <div class="cert-score" id="certScore">Quiz natijasi: 0 / 0</div>
-    <div class="cert-date" id="certDate"></div>
+    <div class="cert-score" id="certScore">Bilim tekshiruvi natijasi: 0 / 0</div>
+
+    <div class="cert-sign-row">
+      <div class="cert-sign">
+        <div class="cert-sign-line"></div>
+        <div class="cert-sign-label">Robo 🤖 — instruktor</div>
+      </div>
+      <div class="cert-sign">
+        <div class="cert-sign-line"></div>
+        <div class="cert-sign-label" id="certDate">Sana</div>
+      </div>
+    </div>
+    <div class="cert-id" id="certId">№ CSS-0000-00000</div>
+
     <div class="cert-actions">
       <button class="play-btn" id="certPrintBtn" style="--accent:var(--yellow)">📥 PDF qilib yuklab olish</button>
     </div>
@@ -1385,11 +1429,26 @@
     if(savedName) studentNameInput.value = savedName;
   } catch(e){ /* ok */ }
 
+  const CERT_ID_KEY = 'css_darslari_certid_v1';
+  function getCertId(){
+    try{
+      let id = localStorage.getItem(CERT_ID_KEY);
+      if(!id){
+        id = 'CSS-' + new Date().getFullYear() + '-' + Math.random().toString(36).slice(2,7).toUpperCase();
+        localStorage.setItem(CERT_ID_KEY, id);
+      }
+      return id;
+    } catch(e){
+      return 'CSS-' + new Date().getFullYear() + '-00000';
+    }
+  }
+
   function updateCertPreview(){
     const nameEl = document.getElementById('certName');
     const topicsEl = document.getElementById('certTopics');
     const scoreEl = document.getElementById('certScore');
     const dateEl = document.getElementById('certDate');
+    const idEl = document.getElementById('certId');
     if(!nameEl) return;
     const name = studentNameInput.value.trim();
     nameEl.textContent = name || 'Ism kiritilmagan';
@@ -1397,9 +1456,10 @@
       const seen = visited.has(t);
       return `<span class="cert-topic-pill${seen?'':' missed'}">${seen?'✓':'✗'} ${TOPIC_LABELS[t]}</span>`;
     }).join('');
-    scoreEl.textContent = `Quiz natijasi: ${quizScore} / ${quizTotal}` + (quizTotal>0 ? ` (${Math.round(quizScore/quizTotal*100)}%)` : '');
+    scoreEl.textContent = `Bilim tekshiruvi natijasi: ${quizScore} / ${quizTotal}` + (quizTotal>0 ? ` (${Math.round(quizScore/quizTotal*100)}%)` : '');
     const today = new Date();
     dateEl.textContent = 'Sana: ' + today.toLocaleDateString('uz-UZ');
+    if(idEl) idEl.textContent = '№ ' + getCertId();
   }
 
   studentNameInput.addEventListener('input', ()=>{
@@ -1426,86 +1486,134 @@
   }
 
   function drawCertificateCanvas(){
-    const W = 1000, H = 680;
+    // Yuqori aniqlikdagi (2000x1414, taxminan A4 gorizontal nisbat) — chop etishda ham xira bo'lmaydi
+    const W = 2000, H = 1414;
     const canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    if('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
 
-    // fon
-    const grad = ctx.createLinearGradient(0,0,W,H);
-    grad.addColorStop(0,'#2c2670'); grad.addColorStop(1,'#1a1747');
-    ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+    const gold = '#B8860B', goldLight = '#D4AF37', navy = '#1F2A44', ink = '#241D46', muted = '#5b5140', kicker = '#8a6d1a';
 
-    // tashqi chegara
-    ctx.strokeStyle = '#FFD966'; ctx.lineWidth = 7;
-    ctx.strokeRect(18,18,W-36,H-36);
-    ctx.strokeStyle = 'rgba(255,217,102,0.35)'; ctx.lineWidth = 2;
-    ctx.strokeRect(30,30,W-60,H-60);
+    // qog'oz foni (kremrang)
+    const bg = ctx.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,'#FBF6E9'); bg.addColorStop(1,'#F3EAD3');
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
 
-    ctx.textAlign = 'center';
+    // yumshoq vinyet
+    const vin = ctx.createRadialGradient(W/2,H/2,H*0.28,W/2,H/2,H*0.78);
+    vin.addColorStop(0,'rgba(184,134,11,0)'); vin.addColorStop(1,'rgba(184,134,11,0.10)');
+    ctx.fillStyle = vin; ctx.fillRect(0,0,W,H);
 
-    // belgi
-    ctx.font = '58px sans-serif';
-    ctx.fillStyle = '#FFD966';
-    ctx.fillText('🏆', W/2, 118);
+    // tashqi qo'sh ramka
+    ctx.strokeStyle = gold; ctx.lineWidth = 9;
+    ctx.strokeRect(52,52,W-104,H-104);
+    ctx.strokeStyle = goldLight; ctx.lineWidth = 2.5;
+    ctx.strokeRect(76,76,W-152,H-152);
 
-    // sarlavha
-    ctx.font = '800 32px "Baloo 2", sans-serif';
-    ctx.fillStyle = '#FFD966';
-    ctx.fillText('MUVAFFAQIYAT SERTIFIKATI', W/2, 165);
+    // burchak romblari
+    [[52,52],[W-52,52],[52,H-52],[W-52,H-52]].forEach(([cx,cy])=>{
+      ctx.save(); ctx.translate(cx,cy); ctx.rotate(Math.PI/4);
+      ctx.fillStyle = gold; ctx.fillRect(-13,-13,26,26);
+      ctx.restore();
+    });
 
-    ctx.font = '700 15px sans-serif';
-    ctx.fillStyle = '#BDB6E8';
-    ctx.fillText("ushbu sertifikat quyidagi o'quvchiga beriladi:", W/2, 195);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+
+    // muhr
+    const sealY = 195;
+    ctx.beginPath(); ctx.arc(W/2, sealY, 78, 0, Math.PI*2);
+    ctx.strokeStyle = gold; ctx.lineWidth = 4; ctx.stroke();
+    ctx.beginPath(); ctx.arc(W/2, sealY, 62, 0, Math.PI*2);
+    ctx.strokeStyle = goldLight; ctx.lineWidth = 2; ctx.stroke();
+    ctx.font = '72px sans-serif';
+    ctx.fillStyle = gold;
+    ctx.fillText('🏆', W/2, sealY+26);
+
+    // kichik sarlavha
+    ctx.font = '700 26px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = kicker;
+    ctx.fillText('C E R T I F I C A T E   O F   A C H I E V E M E N T', W/2, 330);
+
+    // asosiy sarlavha
+    ctx.font = '800 60px "Baloo 2", Georgia, serif';
+    ctx.fillStyle = ink;
+    ctx.fillText('MUVAFFAQIYAT SERTIFIKATI', W/2, 400);
+
+    // bezakli ajratuvchi
+    drawFlourishLine(ctx, W/2, 435, 300, gold);
+
+    ctx.font = 'italic 600 24px Georgia, serif';
+    ctx.fillStyle = muted;
+    ctx.fillText("ushbu sertifikat quyidagi o'quvchiga beriladi:", W/2, 490);
 
     // ism
     const name = (studentNameInput.value.trim() || 'Ism kiritilmagan');
-    ctx.font = '800 30px "Baloo 2", sans-serif';
-    ctx.fillStyle = '#F5F3FF';
-    ctx.fillText(name, W/2, 240);
+    ctx.font = '800 66px "Baloo 2", Georgia, serif';
+    ctx.fillStyle = navy;
+    ctx.fillText(name, W/2, 580);
+    const nameWidth = Math.min(900, Math.max(340, ctx.measureText(name).width + 70));
+    ctx.strokeStyle = gold; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W/2-nameWidth/2, 605); ctx.lineTo(W/2+nameWidth/2, 605); ctx.stroke();
 
-    ctx.font = '700 14px sans-serif';
-    ctx.fillStyle = '#BDB6E8';
-    wrapText(ctx, "CSS & HTML asoslarini Robo bilan muvaffaqiyatli o'rgangani uchun", W/2, 268, 700, 18);
+    ctx.font = '600 22px Georgia, serif';
+    ctx.fillStyle = muted;
+    wrapText(ctx, "CSS & HTML asoslarini Robo bilan quyidagi mavzular bo'yicha muvaffaqiyatli o'rgangani uchun taqdim etiladi", W/2, 655, 1200, 32);
 
-    // mavzu belgilari (pill)
-    ctx.font = '700 13px sans-serif';
-    let px = 90, py = 315, rowH = 34, maxRight = W-90;
-    TOPIC_ORDER.forEach(t=>{
+    // mavzular — 2 ustunli chiroyli ro'yxat
+    ctx.font = '700 22px "Nunito", sans-serif';
+    const cols = 2, colWidth = 480, rowH = 46;
+    const rows = Math.ceil(TOPIC_ORDER.length/cols);
+    const gridStartX = W/2 - (cols*colWidth)/2;
+    const gridStartY = 745;
+    TOPIC_ORDER.forEach((t,i)=>{
+      const col = i % cols, row = Math.floor(i/cols);
+      const x = gridStartX + col*colWidth + 40;
+      const y = gridStartY + row*rowH;
       const seen = visited.has(t);
-      const label = (seen?'✓ ':'✗ ') + TOPIC_LABELS[t];
-      const textW = ctx.measureText(label).width;
-      const pillW = textW + 26;
-      if(px + pillW > maxRight){ px = 90; py += rowH; }
-      ctx.fillStyle = seen ? 'rgba(79,221,166,0.16)' : 'rgba(255,107,107,0.12)';
-      ctx.strokeStyle = seen ? '#4FDDA6' : '#FF6B6B';
-      ctx.lineWidth = 1.5;
-      roundRectPath(ctx, px, py, pillW, 26, 13);
-      ctx.fill(); ctx.stroke();
-      ctx.fillStyle = seen ? '#4FDDA6' : '#FF6B6B';
       ctx.textAlign = 'left';
-      ctx.fillText(label, px+13, py+18);
-      ctx.textAlign = 'center';
-      px += pillW + 10;
+      ctx.fillStyle = seen ? '#2F855A' : '#B33A3A';
+      ctx.fillText((seen?'✓  ':'✗  ') + TOPIC_LABELS[t], x, y);
     });
+    ctx.textAlign = 'center';
 
-    py += rowH + 30;
-    ctx.font = '800 19px sans-serif';
-    ctx.fillStyle = '#FFD966';
-    const scoreText = `Quiz natijasi: ${quizScore} / ${quizTotal}` + (quizTotal>0 ? ` (${Math.round(quizScore/quizTotal*100)}%)` : '');
-    ctx.fillText(scoreText, W/2, py);
+    const scoreY = gridStartY + rows*rowH + 46;
+    ctx.font = '800 32px Georgia, serif';
+    ctx.fillStyle = kicker;
+    const scoreText = `Bilim tekshiruvi natijasi: ${quizScore} / ${quizTotal}` + (quizTotal>0 ? ` (${Math.round(quizScore/quizTotal*100)}%)` : '');
+    ctx.fillText(scoreText, W/2, scoreY);
 
-    py += 34;
-    ctx.font = '700 13px sans-serif';
-    ctx.fillStyle = '#BDB6E8';
-    ctx.fillText('Sana: ' + new Date().toLocaleDateString('uz-UZ'), W/2, py);
+    // imzo qatorlari
+    const sigY = H - 205;
+    ctx.strokeStyle = kicker; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(W/2-560, sigY); ctx.lineTo(W/2-240, sigY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(W/2+240, sigY); ctx.lineTo(W/2+560, sigY); ctx.stroke();
+    ctx.font = '700 22px Georgia, serif';
+    ctx.fillStyle = muted;
+    ctx.fillText('Robo 🤖 — instruktor', W/2-400, sigY+38);
+    ctx.fillText('Sana: ' + new Date().toLocaleDateString('uz-UZ'), W/2+400, sigY+38);
 
-    py += 40;
-    ctx.font = '700 12px sans-serif';
-    ctx.fillStyle = 'rgba(189,182,232,0.6)';
-    ctx.fillText('CSS & HTML Darslari — Robo bilan o\'rganamiz 🤖', W/2, py);
+    // sertifikat raqami va footer
+    ctx.font = '600 18px Georgia, serif';
+    ctx.fillStyle = 'rgba(90,80,60,0.6)';
+    ctx.textAlign = 'left';
+    ctx.fillText('№ ' + getCertId(), 100, H-90);
+    ctx.textAlign = 'right';
+    ctx.fillText("CSS & HTML Darslari — Robo bilan o'rganamiz", W-100, H-90);
+    ctx.textAlign = 'center';
 
     return canvas;
+  }
+
+  function drawFlourishLine(ctx, cx, y, width, color){
+    ctx.strokeStyle = color; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx-width/2, y); ctx.lineTo(cx-28, y);
+    ctx.moveTo(cx+28, y); ctx.lineTo(cx+width/2, y);
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, y, 7, 0, Math.PI*2);
+    ctx.fillStyle = color; ctx.fill();
   }
 
   function wrapText(ctx, text, cx, y, maxWidth, lineHeight){
@@ -1526,33 +1634,45 @@
     updateCertPreview();
     const originalText = btn.textContent;
     const name = (studentNameInput.value.trim() || 'talaba').replace(/\s+/g,'-');
+    btn.textContent = '⏳ Tayyorlanmoqda...';
+    btn.disabled = true;
 
-    try{
-      const canvas = drawCertificateCanvas();
-      const imgData = canvas.toDataURL('image/png');
+    const generate = ()=>{
+      try{
+        const canvas = drawCertificateCanvas();
+        const imgData = canvas.toDataURL('image/png');
 
-      if(window.jspdf && window.jspdf.jsPDF){
-        // jsPDF mavjud bo'lsa — haqiqiy PDF fayl qilib beramiz
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation:'landscape', unit:'px', format:[canvas.width, canvas.height] });
-        pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
-        pdf.save(`sertifikat-${name}.pdf`);
-        btn.textContent = '✅ PDF yuklab olindi!';
-      } else {
-        // jsPDF yuklanmagan bo'lsa (internet yo'q va h.k.) — chiroyli rasm (PNG) qilib beramiz
-        const link = document.createElement('a');
-        link.href = imgData;
-        link.download = `sertifikat-${name}.png`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        btn.textContent = '✅ Rasm qilib yuklab olindi!';
+        if(window.jspdf && window.jspdf.jsPDF){
+          // jsPDF mavjud bo'lsa — haqiqiy, yuqori aniqlikdagi PDF fayl qilib beramiz
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({ orientation:'landscape', unit:'px', format:[canvas.width, canvas.height], compress:true });
+          pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height, undefined, 'FAST');
+          pdf.save(`sertifikat-${name}.pdf`);
+          btn.textContent = '✅ PDF yuklab olindi!';
+        } else {
+          // jsPDF yuklanmagan bo'lsa (internet yo'q va h.k.) — yuqori sifatli rasm (PNG) qilib beramiz
+          const link = document.createElement('a');
+          link.href = imgData;
+          link.download = `sertifikat-${name}.png`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          btn.textContent = '✅ Rasm qilib yuklab olindi!';
+        }
+      } catch(err){
+        console.error('Sertifikat xatosi:', err);
+        btn.textContent = '❌ Xatolik yuz berdi, qayta urinib ko\'ring';
       }
-    } catch(err){
-      console.error('Sertifikat xatosi:', err);
-      btn.textContent = '❌ Xatolik yuz berdi, qayta urinib ko\'ring';
+      btn.disabled = false;
+      setTimeout(()=>{ btn.textContent = originalText; }, 2200);
+    };
+
+    // "Baloo 2" shrifti to'liq yuklanguncha kutamiz — aks holda matn standart shriftda chizilib qolishi mumkin
+    if(document.fonts && document.fonts.ready){
+      document.fonts.ready.then(generate).catch(generate);
+    } else {
+      generate();
     }
-    setTimeout(()=>{ btn.textContent = originalText; }, 2200);
   });
 
   function switchTopic(name){
